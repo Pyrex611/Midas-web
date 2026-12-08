@@ -1,0 +1,383 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   MIDAS Design System (v4 Enterprise)
+   Canvas: White · Pastel Purple Undertones · 24k Molten Gold on Hover
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #faf9fe;
+  --bg-tint: #f5f2ff;
+  --card: #ffffff;
+  --ink: #0b1220;
+  --muted: #5b6577;
+  --line: #ede9fe;
+  --border: #e8e3f8;
+
+  --brand-blue: #5b9ae5;
+  --brand-deep: #2563eb;
+  --purple: #7c3aed;
+  --purple-soft: #ede9fe;
+  --green: #10b981;
+  --green-ink: #059669;
+  --rose: #ef4444;
+  --rose-ink: #dc2626;
+
+  /* The Midas Touch: 24k Gold */
+  --gold: #f59e0b;
+  --gold-hover: #d97706;
+  --gold-light: #fde047;
+  --gold-glow: rgba(245, 158, 11, 0.35);
+
+  /* Purple-Tinted Elevation */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.03), 0 12px 30px -14px rgba(124, 58, 237, 0.09);
+  --shadow-card-hover: 0 16px 36px -12px rgba(124, 58, 237, 0.16);
+  --shadow-pop: 0 12px 28px -10px rgba(124, 58, 237, 0.18);
+  --shadow-gold-touch: 0 10px 25px -8px rgba(245, 158, 11, 0.35);
+
+  --header-h: calc(76px + env(safe-area-inset-top, 0px));
+  color-scheme: light;
+}
+
+/* Base Document Styles */
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(22px, 3.2vw, 36px);
+  font-weight: 800;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.25);
+  color: #78350f;
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+/* Layout Utilities */
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 24px);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+/* Sections */
+.section {
+  padding: clamp(48px, 7vw, 92px) 0;
+}
+.section--alt {
+  background-color: var(--bg-subtle);
+}
+.section--flush-top {
+  padding-top: 0;
+}
+.section-head {
+  max-width: 640px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+.section-head--center {
+  text-align: center;
+  margin-inline: auto;
+}
+.section-head p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.6vw, 16.5px);
+}
+
+/* ==========================================================================
+   The Midas Touch (Interactive Brand Hover Physics)
+   ========================================================================== */
+
+.brand-wordmark {
+  transition: all 0.35s ease;
+  color: var(--ink);
+}
+.brand-wordmark:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.35));
+}
+
+.hero-headline-gold {
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+  color: var(--gold-hover);
+}
+.hero-headline-gold:hover {
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
+}
+
+.bubble-shape {
+  fill: var(--brand-blue);
+  transition: fill 0.25s ease, filter 0.25s ease;
+}
+.bubble-shape:hover {
+  fill: var(--gold) !important;
+  filter: drop-shadow(0 4px 16px rgba(245, 158, 11, 0.5));
+}
+
+.rgb-dot {
+  transition: fill 0.2s ease, filter 0.2s ease;
+}
+.rgb-dot:hover {
+  fill: var(--gold) !important;
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+
+/* Standardized Icon Tile Primitives */
+.icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.icon-tile--brand {
+  background: #eff6ff;
+  color: var(--brand-deep);
+}
+.icon-tile--violet {
+  background: #f5f2ff;
+  color: var(--purple);
+}
+.icon-tile--green {
+  background: #ecfdf5;
+  color: var(--green-ink);
+}
+.icon-tile--gold {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* Cards & Elevation */
+.card {
+  display: block;
+  background: var(--card);
+  border-radius: 18px;
+  padding: clamp(18px, 2.8vw, 28px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.card:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.feature-card {
+  display: block;
+  background: var(--card);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+.feature-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+.feature-card:hover .icon-tile {
+  background: #fef3c7;
+  color: #d97706;
+  box-shadow: 0 8px 16px -6px rgba(245, 158, 11, 0.35);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn--lg {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 14px;
+}
+.btn--block {
+  width: 100%;
+}
+.btn--primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px 0 rgba(245, 158, 11, 0.35);
+}
+.btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fbbf24 0%, var(--gold-hover) 100%);
+  box-shadow: 0 8px 24px 0 rgba(245, 158, 11, 0.45);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  border-color: var(--purple);
+  background: var(--bg-tint);
+}
+
+/* 3-Tier Story Accordion (Touch-Compatible + Desktop Hover Highlight) */
+.story-card {
+  transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.story-card[data-open="true"] {
+  border-color: rgba(245, 158, 11, 0.6) !important;
+  box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.22);
+}
+@media (hover: hover) {
+  .story-group:hover .story-card:not(:hover) {
+    opacity: 0.55;
+  }
+  .story-card:hover {
+    border-color: rgba(245, 158, 11, 0.6) !important;
+    box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.22);
+    transform: translateY(-1px);
+  }
+}
+.story-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.story-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+/* Interactive Sliders (ROI Calculator) */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--purple) var(--fill, 35%), var(--line) var(--fill, 35%));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--purple);
+  box-shadow: 0 3px 8px rgba(124, 58, 237, 0.35);
+  transition: transform 0.15s ease;
+}
+.range::-webkit-slider-thumb:hover {
+  border-color: var(--gold);
+  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.45);
+  transform: scale(1.1);
+}
+
+/* Viewport Scroll-Reveal Observer */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

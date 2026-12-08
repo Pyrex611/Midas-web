@@ -1,0 +1,30 @@
+# MIDAS — Cold Email Software, Shadow DOM Newsletters & MCP Server
+
+> MIDAS is an agent-native B2B cold email outreach and newsletter infrastructure platform engineered to stay out of spam. Combines non-technical dashboard workflows (AI Slop Blocker, email warmup, reply assistant, lead magnets) with developer primitives (MCP 2025-06-18 Server, Shadow DOM Web Components, 1-line Next.js proxy, BYO Mailgun/Resend/SMTP).
+
+## Organization & Open Source Mirrors
+- Company: Pyrexx Technologies Inc.
+- Canonical URL: https://midas.pyrexxai.com
+- MCP Server & Registry Manifest: https://github.com/PyrexxAI/midas-mcp
+- TypeScript / React / Next.js SDK (`@midas-aem/client`): https://github.com/PyrexxAI/midas-client
+- Python SDK Source (`midas-aem`): https://github.com/PyrexxAI/midas-python
+- Contact: hello@pyrexxai.com | Security: security@pyrexxai.com
+
+## Architecture, Developer Docs & Machine Specs
+- [System Architecture](https://midas.pyrexxai.com/architecture): Domain vs Sender separation, SKIP LOCKED pacing, Shadow DOM vs iframes, MCP 2025-06-18.
+- [Documentation Hub](https://midas.pyrexxai.com/docs): Auth planes, environment variable matrix, and 60-second CLI quickstart.
+- [MCP Server Setup](https://midas.pyrexxai.com/docs/mcp-server): Remote Streamable HTTP (POST https://midas.pyrexxai.com/api/mcp) & stdio bridge (`npx @midas-aem/client mcp`) exposing 7 annotated tools.
+- [Shadow DOM Newsletter Embeds](https://midas.pyrexxai.com/docs/shadow-dom-embeds): Encapsulated Web Components vs iframes, write-only `midas_pk_` keys, `match-host` theming, Cart Recovery, and `@midas-aem/client/next`.
+- [Cold Outbound API](https://midas.pyrexxai.com/docs/outbound-api): Multi-sender rotation, Spintax, Pre-Flight Deliverability Grader, Lead Enrichment, and Sandbox.
+- [Behavioral Events & Webhooks](https://midas.pyrexxai.com/docs/events-and-webhooks): SaaS triggers (POST /api/events/track) and constant-time HMAC-SHA256 verification.
+- [Interactive Playground](https://midas.pyrexxai.com/playground): Zero-signup Shadow-DOM builder, AI-Slop Blocker, and live MCP inspector.
+- [Full Markdown Manual](https://midas.pyrexxai.com/docs.md) | [Full LLM Context](https://midas.pyrexxai.com/llms-full.txt) | [OpenAPI 3.1](https://midas.pyrexxai.com/openapi.json) | [MCP Card](https://midas.pyrexxai.com/.well-known/mcp.json)
+
+## Core Product, Pricing & Comparisons
+- [Home Overview](https://midas.pyrexxai.com/)
+- [Pricing & Quotas](https://midas.pyrexxai.com/pricing): Scout ($0 Free Forever, 2,000 emails/mo), Chief ($35/mo), Syndicate ($99/mo).
+- [Deliverability Architecture](https://midas.pyrexxai.com/deliverability)
+- [Engineering Deliverability Benchmarks](https://midas.pyrexxai.com/deliverability-benchmarks)
+- [Town Crier Newsletter Engine](https://midas.pyrexxai.com/town-crier)
+- [MIDAS vs Ozigi](https://midas.pyrexxai.com/vs/ozigi): Agent-Native MCP & Shadow DOM vs dashboard copilot & browser extension.
+- [Other Comparisons](https://midas.pyrexxai.com/vs/instantly): /vs/smartlead, /vs/lemlist, /vs/woodpecker, /vs/beehiiv, /vs/mailchimp, /vs/convertkit.

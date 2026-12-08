@@ -1,0 +1,4826 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.eslintrc.json
+.gitignore
+app/about/page.tsx
+app/actions/booking.ts
+app/actions/contact.ts
+app/api/calendar/slots/route.ts
+app/api/og/route.tsx
+app/book-demo/page.tsx
+app/careers/page.tsx
+app/contact/page.tsx
+app/deliverability/page.tsx
+app/error.tsx
+app/globals.css
+app/layout.tsx
+app/not-found.tsx
+app/page.tsx
+app/privacy-policy/page.tsx
+app/robots.ts
+app/sitemap.ts
+app/terms-of-service/page.tsx
+app/town-crier/page.tsx
+components/booking/CalEmbed.tsx
+components/CookieBanner.tsx
+components/Footer.tsx
+components/home/BentoGrid.tsx
+components/home/FAQ.tsx
+components/home/Hero.tsx
+components/home/HeroBrandIcon.tsx
+components/home/ROICalculator.tsx
+components/home/StatsBar.tsx
+components/home/VercelStoryNarrative.tsx
+components/Navbar.tsx
+components/ThemeProvider.tsx
+components/ThemeToggle.tsx
+components/ui/Breadcrumbs.tsx
+components/ui/CtaBand.tsx
+components/ui/IconTile.tsx
+components/ui/JsonLd.tsx
+components/ui/PageHeader.tsx
+components/ui/RevealObserver.tsx
+components/ui/Section.tsx
+lib/content/careers.ts
+lib/content/faq.ts
+lib/content/town-crier.ts
+lib/schema.ts
+lib/seo.ts
+lib/site.ts
+lib/utils.ts
+next.config.js
+package.json
+postcss.config.js
+public/.well-known/security.txt
+public/favicon.svg
+public/llms.txt
+public/site.webmanifest
+tailwind.config.ts
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".eslintrc.json">
+{
+  "extends": "next/core-web-vitals"
+}
+</file>
+
+<file path=".gitignore">
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Testing & Coverage
+/coverage
+
+# Next.js Build Outputs
+/.next/
+/out/
+
+# Production Build Artifacts
+/build
+/dist
+
+# Debug Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local Environment Variables
+.env
+.env*.local
+
+# Vercel Runtime & Deploy Artifacts
+.vercel
+
+# TypeScript Cache
+*.tsbuildinfo
+next-env.d.ts.bak
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+</file>
+
+<file path="app/about/page.tsx">
+import Link from "next/link";
+import { Lock, ShieldCheck, Sparkles } from "lucide-react";
+import type { Metadata } from "next";
+import CtaBand from "@/components/ui/CtaBand";
+import IconTile, { Tone } from "@/components/ui/IconTile";
+import JsonLd from "@/components/ui/JsonLd";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section, SectionHead } from "@/components/ui/Section";
+import { buildMetadata } from "@/lib/seo";
+import { organizationSchema, webPageSchema } from "@/lib/schema";
+import { BOOK_DEMO_HREF, CONTENT_UPDATED, SITE } from "@/lib/site";
+
+const DESCRIPTION =
+  "Learn how MIDAS was founded to solve cold email deliverability, domain burnout, and manual sales follow-up fatigue.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "About Us — The Mission Behind MIDAS",
+  description: DESCRIPTION,
+  path: "/about",
+});
+
+const PILLARS = [
+  { icon: ShieldCheck, tone: "violet" as Tone, text: "Zero domain burn through automated mailbox rotation" },
+  { icon: Sparkles, tone: "gold" as Tone, text: "Anti-fingerprint content synthesis for distinct messages" },
+  { icon: Lock, tone: "green" as Tone, text: "Full RFC 8058, CAN-SPAM, and CASL compliance by design" },
+];
+
+export default function AboutPage() {
+  const initials = SITE.founder
+    .split(" ")
+    .map((n) => n[0])
+    .join("");
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          organizationSchema(),
+          webPageSchema({
+            name: "About MIDAS",
+            description: DESCRIPTION,
+            path: "/about",
+            dateModified: CONTENT_UPDATED,
+          }),
+        ]}
+      />
+
+      <PageHeader
+        trail={[{ name: "About Us", path: "/about" }]}
+        eyebrow="About MIDAS"
+        title={
+          <>
+            Bridging the Gap Between <br />
+            <span className="brand-wordmark">Outbound Volume &amp; Inbox Placement.</span>
+          </>
+        }
+        actions={
+          <>
+            <Link href={BOOK_DEMO_HREF} className="btn btn--primary">
+              Book a Strategy Demo &rarr;
+            </Link>
+            <Link href="/contact" className="btn btn--ghost">
+              Contact Sales
+            </Link>
+          </>
+        }
+      >
+        MIDAS was founded with a single mission: to eliminate the deliverability traps that silently destroy
+        B2B sales pipelines. We believe that no legitimate business communication should ever land in Spam.
+      </PageHeader>
+
+      {/* Technical Philosophy */}
+      <Section aria-labelledby="philosophy-title">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-4" data-reveal>
+            <span className="eyebrow">Our Technical Philosophy</span>
+            <h2 id="philosophy-title" className="text-3xl font-extrabold text-midas-ink tracking-tight">
+              An infrastructure engine, not a blast-sender tool.
+            </h2>
+            <p className="text-sm text-midas-muted leading-relaxed">
+              Modern outbound is broken. Legacy sales tools encourage teams to send tens of thousands of identical
+              emails from single inboxes, which triggers email provider alarms within days. Companies burn through
+              secondary domains, waste months of pipeline, and end up with damaged reputations.
+            </p>
+            <p className="text-sm text-midas-muted leading-relaxed">
+              We built MIDAS as an autonomous infrastructure layer. Rather than sending blasts, MIDAS distributes
+              outreach across calibrated networks of warmed sender mailboxes, resolves unique Spintax variations,
+              and stops sending automatically when bounce limits are approached.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 space-y-3">
+            {PILLARS.map((p) => (
+              <div key={p.text} className="card flex items-center gap-4" data-reveal>
+                <IconTile icon={p.icon} tone={p.tone} />
+                <span className="text-xs font-bold text-midas-ink">{p.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Leadership & Corporate Standing */}
+      <Section alt aria-labelledby="leadership-title">
+        <SectionHead id="leadership-title" eyebrow="Leadership" title="The team" center={false} />
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article className="card space-y-3" data-reveal>
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-700 text-white font-black text-xl flex items-center justify-center shadow-sm">
+              {initials}
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-midas-ink">{SITE.founder}</h3>
+              <p className="text-xs text-midas-muted">{SITE.founderTitle}</p>
+            </div>
+          </article>
+
+          <article className="card md:col-span-2 space-y-3" data-reveal>
+            <h3 className="text-base font-bold text-midas-ink">{SITE.legalName}</h3>
+            <p className="text-xs text-midas-muted leading-relaxed">
+              Delaware Incorporated. Engineering autonomous deliverability and outbound software for revenue teams worldwide.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-midas-ink pt-2">
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                99.4% Verified Inbox Delivery
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                Multi-Sender Quota Isolation
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                Town Crier Newsletter Engine
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                Strict RFC-8058 Compliance
+              </li>
+            </ul>
+          </article>
+        </div>
+      </Section>
+
+      <CtaBand />
+    </>
+  );
+}
+</file>
+
+<file path="app/actions/booking.ts">
+"use server";
+
+import { z } from "zod";
+
+export interface BookingPayload {
+  name: string;
+  email: string;
+  company: string;
+  phone?: string;
+  volume: string;
+  infrastructure: string;
+  slotTime: string;
+  timezone?: string;
+}
+
+const bookingSchema = z.object({
+  name: z.string().min(1, "Name is required").max(120),
+  email: z.string().email("Invalid email address").max(180),
+  company: z.string().min(1, "Company is required").max(180),
+  phone: z.string().max(40).optional(),
+  volume: z.string().max(80),
+  infrastructure: z.string().max(80),
+  slotTime: z.string().min(1, "Slot time is required"),
+  timezone: z.string().default("America/New_York"),
+});
+
+export async function submitBookingAction(payload: BookingPayload): Promise<{
+  success: boolean;
+  bookingId?: string;
+  message?: string;
+}> {
+  try {
+    const parsed = bookingSchema.safeParse(payload);
+    if (!parsed.success) {
+      return { success: false, message: parsed.error.issues[0]?.message || "Invalid booking payload." };
+    }
+
+    const { name, email, company, phone, volume, infrastructure, slotTime, timezone } = parsed.data;
+
+    let calBookingId = `midas-book-${Date.now()}`;
+
+    // Optional Cal.com v2 Upstream Forwarding
+    const calApiKey = process.env.CAL_API_KEY;
+    const eventTypeId = process.env.CAL_EVENT_TYPE_ID;
+
+    if (calApiKey && eventTypeId) {
+      try {
+        const calRes = await fetch("https://api.cal.com/v2/bookings", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${calApiKey.trim()}`,
+            "cal-api-version": "2024-08-13",
+          },
+          body: JSON.stringify({
+            eventTypeId: Number(eventTypeId),
+            start: slotTime,
+            attendee: {
+              name,
+              email: email.toLowerCase(),
+              timeZone: timezone,
+              phoneNumber: phone || undefined,
+            },
+            metadata: { company, volume, infrastructure },
+          }),
+        });
+
+        if (calRes.ok) {
+          const calData = await calRes.json();
+          calBookingId = calData?.data?.id || calBookingId;
+        }
+      } catch (calErr) {
+        console.warn("[MIDAS-BOOKING] Cal.com upstream synchronization failed (caught safely):", calErr);
+      }
+    }
+
+    // Optional Webhook Alert (Slack / Discord)
+    const alertWebhook = process.env.SLACK_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL;
+    if (alertWebhook) {
+      fetch(alertWebhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: `🎯 *New MIDAS Deliverability Demo Booked*\n*Name:* ${name}\n*Email:* ${email}\n*Company:* ${company}\n*Volume:* ${volume}\n*Slot:* ${slotTime} (${timezone})`,
+        }),
+      }).catch((webhookErr) => console.warn("[MIDAS-BOOKING] Webhook alert failed:", webhookErr));
+    }
+
+    return {
+      success: true,
+      bookingId: calBookingId,
+      message: "Consultation successfully scheduled.",
+    };
+  } catch (err: any) {
+    console.error("[MIDAS-BOOKING] Server action failure:", err);
+    return {
+      success: false,
+      message: "An unexpected error occurred while scheduling your appointment.",
+    };
+  }
+}
+</file>
+
+<file path="app/actions/contact.ts">
+"use server";
+
+import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().min(1, "Name is required").max(120),
+  email: z.string().email("Invalid email address").max(180),
+  company: z.string().max(180).optional(),
+  volume: z.string().max(80).default("10,000 - 25,000"),
+  message: z.string().min(5, "Message must be at least 5 characters").max(3000),
+});
+
+export async function submitContactAction(formData: FormData): Promise<{
+  success: boolean;
+  message: string;
+}> {
+  try {
+    // Honeypot anti-bot verification
+    const honeypot = formData.get("website") as string;
+    if (honeypot) {
+      return { success: true, message: "Your inquiry has been received." };
+    }
+
+    const payload = {
+      name: (formData.get("name") as string)?.trim() || "",
+      email: (formData.get("email") as string)?.trim() || "",
+      company: (formData.get("company") as string)?.trim() || "",
+      volume: (formData.get("volume") as string)?.trim() || "10,000 - 25,000",
+      message: (formData.get("message") as string)?.trim() || "",
+    };
+
+    const parsed = contactSchema.safeParse(payload);
+    if (!parsed.success) {
+      return { success: false, message: parsed.error.issues[0]?.message || "Invalid form input." };
+    }
+
+    const { name, email, company, volume, message } = parsed.data;
+
+    // Optional Notification Webhook
+    const alertWebhook = process.env.SLACK_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL;
+    if (alertWebhook) {
+      fetch(alertWebhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: `📬 *New MIDAS Sales Inquiry*\n*Name:* ${name}\n*Email:* ${email}\n*Company:* ${company || "Not Provided"}\n*Volume:* ${volume}\n*Message:* ${message}`,
+        }),
+      }).catch((webhookErr) => console.warn("[MIDAS-CONTACT] Webhook dispatch failed:", webhookErr));
+    }
+
+    return {
+      success: true,
+      message: "Your inquiry has been logged. Our deliverability architects will reach out within 24 hours.",
+    };
+  } catch (err: any) {
+    console.error("[MIDAS-CONTACT] Server action error:", err);
+    return {
+      success: false,
+      message: "An unexpected error occurred. Please try again or contact hello@pyrexxai.com.",
+    };
+  }
+}
+</file>
+
+<file path="app/api/calendar/slots/route.ts">
+import { NextResponse } from "next/server";
+
+export const runtime = "edge";
+
+interface SlotResponse {
+  date: string;
+  slots: string[];
+}
+
+export async function GET(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const today = new Date().toISOString().split("T")[0];
+    const requested = searchParams.get("date");
+    
+    // Strict YYYY-MM-DD parameter validation
+    const dateParam = requested && /^\d{4}-\d{2}-\d{2}$/.test(requested) ? requested : today;
+    const calApiKey = process.env.CAL_API_KEY;
+    const eventTypeId = process.env.CAL_EVENT_TYPE_ID;
+
+    if (calApiKey && eventTypeId) {
+      try {
+        const calRes = await fetch(
+          `https://api.cal.com/v2/slots/available?eventTypeId=${eventTypeId}&startTime=${dateParam}T00:00:00Z&endTime=${dateParam}T23:59:59Z`,
+          {
+            headers: {
+              Authorization: `Bearer ${calApiKey}`,
+              "cal-api-version": "2024-08-13",
+            },
+            cache: "no-store",
+          }
+        );
+
+        if (calRes.ok) {
+          const json = await calRes.json();
+          const slots: string[] = json?.data?.slots?.[dateParam]?.map((s: { time: string }) => s.time) || [];
+          return NextResponse.json({ date: dateParam, slots });
+        }
+      } catch (upstreamErr) {
+        console.warn("[MIDAS-SLOTS] Cal.com v2 upstream query error:", upstreamErr);
+      }
+    }
+
+    // Dynamic Default Schedule (9:00 AM - 4:30 PM EST) - Excludes Weekends
+    const baseHours = ["09:00", "10:30", "11:30", "13:00", "14:30", "15:30", "16:30"];
+    const dayOfWeek = new Date(dateParam).getDay();
+    const availableSlots = dayOfWeek === 0 || dayOfWeek === 6 ? [] : baseHours;
+
+    return NextResponse.json({
+      date: dateParam,
+      slots: availableSlots,
+    } as SlotResponse);
+  } catch (error) {
+    return NextResponse.json({ date: "", slots: [] }, { status: 500 });
+  }
+}
+</file>
+
+<file path="app/api/og/route.tsx">
+import { ImageResponse } from "next/og";
+
+export const runtime = "edge";
+
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const title =
+      searchParams.get("title") || "Autonomous Email Deliverability Infrastructure";
+    const subtitle =
+      searchParams.get("subtitle") || "Everything your campaign touches turns into booked revenue.";
+
+    return new ImageResponse(
+      (
+        <div
+          style={{
+            height: "100%",
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            justifyContent: "space-between",
+            backgroundColor: "#08070D",
+            padding: "80px",
+            fontFamily: "sans-serif",
+            backgroundImage:
+              "radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.25) 0%, transparent 50%), radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.15) 0%, transparent 50%)",
+          }}
+        >
+          {/* Header Branding Row */}
+          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+            {/* SVG Golden Chat Bubble with RGB Status Dots */}
+            <svg width="48" height="48" viewBox="0 0 100 100">
+              <path
+                fill="#F59E0B"
+                d="M28,20 H72 C80.8,20 88,27.2 88,36 V62 C88,70.8 80.8,78 72,78 H38 L22,90 V78 C15.4,78 10,72.6 10,66 V36 C10,27.2 17.2,20 26,20 Z"
+              />
+              <circle cx="36" cy="49" r="6" fill="#EF4444" />
+              <circle cx="50" cy="49" r="6" fill="#10B981" />
+              <circle cx="64" cy="49" r="6" fill="#3B82F6" />
+            </svg>
+
+            <span
+              style={{
+                fontSize: "36px",
+                fontWeight: "900",
+                color: "#FFFFFF",
+                letterSpacing: "-0.03em",
+              }}
+            >
+              MIDAS
+            </span>
+
+            <div
+              style={{
+                marginLeft: "16px",
+                backgroundColor: "rgba(245, 158, 11, 0.15)",
+                border: "1px solid rgba(245, 158, 11, 0.4)",
+                borderRadius: "999px",
+                padding: "6px 16px",
+                color: "#F59E0B",
+                fontSize: "14px",
+                fontWeight: "800",
+                textTransform: "uppercase",
+              }}
+            >
+              99.4% Inbox Delivery
+            </div>
+          </div>
+
+          {/* Main Title & Subtitle */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+              maxWidth: "1000px",
+            }}
+          >
+            <h1
+              style={{
+                fontSize: "58px",
+                fontWeight: "900",
+                color: "#FFFFFF",
+                lineHeight: "1.1",
+                letterSpacing: "-0.03em",
+                margin: "0",
+              }}
+            >
+              {title}
+            </h1>
+            <p
+              style={{
+                fontSize: "24px",
+                color: "#9CA3AF",
+                lineHeight: "1.4",
+                margin: "0",
+              }}
+            >
+              {subtitle}
+            </p>
+          </div>
+
+          {/* Footer Metrics */}
+          <div
+            style={{
+              display: "flex",
+              width: "100%",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+              paddingTop: "32px",
+            }}
+          >
+            <div style={{ display: "flex", gap: "40px" }}>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span
+                  style={{
+                    fontSize: "13px",
+                    color: "#6B7280",
+                    textTransform: "uppercase",
+                    fontWeight: "700",
+                  }}
+                >
+                  Protection SLA
+                </span>
+                <span style={{ fontSize: "20px", color: "#FBBF24", fontWeight: "800" }}>
+                  Zero Domain Burn
+                </span>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span
+                  style={{
+                    fontSize: "13px",
+                    color: "#6B7280",
+                    textTransform: "uppercase",
+                    fontWeight: "700",
+                  }}
+                >
+                  Pacing Safeguard
+                </span>
+                <span style={{ fontSize: "20px", color: "#A78BFA", fontWeight: "800" }}>
+                  Bounded ≤ 5 Sends / Tick
+                </span>
+              </div>
+            </div>
+            <span style={{ fontSize: "18px", color: "#F59E0B", fontWeight: "800" }}>
+              midas.pyrexxai.com
+            </span>
+          </div>
+        </div>
+      ),
+      {
+        width: 1200,
+        height: 630,
+      }
+    );
+  } catch (err: any) {
+    return new Response("Failed to generate OpenGraph image", { status: 500 });
+  }
+}
+</file>
+
+<file path="app/book-demo/page.tsx">
+import { Code, Globe, Shield, Sparkles, TrendingUp } from "lucide-react";
+import type { Metadata } from "next";
+import CalEmbed from "@/components/booking/CalEmbed";
+import IconTile from "@/components/ui/IconTile";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section } from "@/components/ui/Section";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Book a Strategy Consultation — Deliverability Audit",
+  description:
+    "Schedule a 15-minute consultation with our deliverability architects. Review your current sender reputation and discover how MIDAS automates your outbound revenue pipeline.",
+  path: "/book-demo",
+});
+
+const EXPECT_ITEMS = [
+  {
+    icon: Shield,
+    tone: "violet" as const,
+    title: "Domain Standing & RBL Review",
+    desc: "We check your existing corporate and secondary sending domains against major real-time blackhole lists (RBLs) and spam filters.",
+  },
+  {
+    icon: Globe,
+    tone: "brand" as const,
+    title: "Programmatic Mailbox Mapping",
+    desc: "We map an isolated mailbox rotation network scaled specifically to your monthly sales volume targets.",
+  },
+  {
+    icon: Sparkles,
+    tone: "gold" as const,
+    title: "14-Day Implementation SLA",
+    desc: "If we are a mutual fit, your automated outreach infrastructure will be authenticated, warmed, and live in under 14 days.",
+  },
+];
+
+export default function BookDemoPage() {
+  return (
+    <>
+      <PageHeader
+        trail={[{ name: "Book Demo", path: "/book-demo" }]}
+        eyebrow="15-Minute Strategy Consultation"
+        title={
+          <>
+            Let&apos;s Modernize Your <br />
+            <span className="brand-wordmark">Outbound Deliverability.</span>
+          </>
+        }
+      >
+        Choose a time for a seamless discovery session. We will audit your current inbox placement, review your volume goals,
+        and demonstrate how MIDAS achieves 99.4% inbox delivery.
+      </PageHeader>
+
+      <Section>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Column: What to Expect */}
+          <div className="lg:col-span-5 space-y-6" data-reveal>
+            <div>
+              <span className="eyebrow">Session Agenda</span>
+              <h2 className="text-xl font-bold text-midas-ink">What we cover on the call:</h2>
+            </div>
+
+            <div className="space-y-4">
+              {EXPECT_ITEMS.map((item) => (
+                <article key={item.title} className="card space-y-2">
+                  <div className="flex items-center gap-3">
+                    <IconTile icon={item.icon} tone={item.tone} />
+                    <h3 className="text-sm font-bold text-midas-ink">{item.title}</h3>
+                  </div>
+                  <p className="text-xs text-midas-muted leading-relaxed pl-13">
+                    {item.desc}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <div className="p-5 bg-midas-tint border border-midas-border rounded-2xl space-y-1.5 text-xs text-midas-muted">
+              <span className="font-bold text-midas-ink">Enterprise Guarantee:</span>
+              <p>No high-pressure sales pitches. Our goal is to provide actionable deliverability intelligence for your revenue team.</p>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive CalEmbed Booking Component */}
+          <div className="lg:col-span-7 card p-6 sm:p-8" id="schedule" data-reveal>
+            <CalEmbed />
+          </div>
+
+        </div>
+      </Section>
+    </>
+  );
+}
+</file>
+
+<file path="app/careers/page.tsx">
+import Link from "next/link";
+import { ArrowRight, Code, Heart, Shield, Sparkles, Target, Users } from "lucide-react";
+import type { Metadata } from "next";
+import IconTile, { Tone } from "@/components/ui/IconTile";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section, SectionHead } from "@/components/ui/Section";
+import { CAREER_PRINCIPLES, CAREER_TEAMS, HIRING_STEPS } from "@/lib/content/careers";
+import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Careers — Engineering Autonomous Deliverability",
+  description:
+    "Join the engineering team at MIDAS. We are building the world's most resilient autonomous outbound email and deliverability infrastructure.",
+  path: "/careers",
+});
+
+const TEAM_ICONS = [Code, Shield, Sparkles];
+
+export default function CareersPage() {
+  return (
+    <>
+      <PageHeader
+        trail={[{ name: "Careers", path: "/careers" }]}
+        eyebrow="Careers at MIDAS"
+        title={
+          <>
+            Build the Future of <br />
+            <span className="brand-wordmark">Autonomous Sales Infrastructure.</span>
+          </>
+        }
+        actions={
+          <>
+            <a href="#roles" className="btn btn--primary">
+              View Openings &rarr;
+            </a>
+            <Link href="/about" className="btn btn--ghost">
+              Our Technical Philosophy
+            </Link>
+          </>
+        }
+      >
+        We are engineering systems that solve the hardest deliverability, distributed scheduling, and NLP
+        challenges in enterprise sales growth.
+      </PageHeader>
+
+      {/* Open Roles Banner */}
+      <Section id="roles" aria-labelledby="roles-title">
+        <SectionHead id="roles-title" eyebrow="Open Roles" title="Current openings" center={false} />
+        
+        <div className="p-8 sm:p-12 bg-midas-canvas border border-midas-border rounded-3xl text-center space-y-4" data-reveal>
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white text-midas-muted border border-midas-line">
+            0 Active Public Openings
+          </span>
+          <h3 className="text-2xl font-bold text-midas-ink">Our Core Engineering Team is Currently Full</h3>
+          <p className="text-sm text-midas-muted max-w-lg mx-auto leading-relaxed">
+            While we are not actively hiring for open seats today, we always welcome conversations with exceptional
+            distributed systems engineers, deliverability specialists, and full-stack builders.
+          </p>
+          <div className="pt-2">
+            <a
+              href={`mailto:${SITE.careersEmail}?subject=Engineering%20Talent%20Network`}
+              className="btn btn--primary"
+            >
+              Introduce Yourself &rarr;
+            </a>
+          </div>
+        </div>
+      </Section>
+
+      {/* Engineering Principles */}
+      <Section alt aria-labelledby="principles-title">
+        <SectionHead
+          id="principles-title"
+          eyebrow="Our Engineering Culture"
+          title="Principles we build by"
+          center={false}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {CAREER_PRINCIPLES.map((p, i) => (
+            <article key={p.title} className="card space-y-3" data-reveal>
+              <span className="font-mono text-sm font-bold text-midas-purple">0{i + 1}</span>
+              <h3 className="text-lg font-bold text-midas-ink">{p.title}</h3>
+              <p className="text-xs text-midas-muted leading-relaxed">{p.desc}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Where We Hire */}
+      <Section aria-labelledby="teams-title">
+        <SectionHead id="teams-title" eyebrow="Teams" title="Where we build" center={false} />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {CAREER_TEAMS.map((t, i) => {
+            const Icon = TEAM_ICONS[i % TEAM_ICONS.length];
+            return (
+              <article key={t.title} className="card space-y-4" data-reveal>
+                <IconTile icon={Icon} tone={i === 0 ? "violet" : i === 1 ? "green" : "gold"} />
+                <h3 className="text-lg font-bold text-midas-ink">{t.title}</h3>
+                <p className="text-xs text-midas-muted leading-relaxed">{t.desc}</p>
+              </article>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* Hiring Process */}
+      <Section alt aria-labelledby="process-title">
+        <SectionHead
+          id="process-title"
+          eyebrow="Interview Process"
+          title="What to expect"
+          center={false}
+        />
+
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0">
+          {HIRING_STEPS.map((step) => (
+            <li key={step.step} className="p-5 bg-white border border-midas-border rounded-2xl shadow-card space-y-1.5" data-reveal>
+              <span className="font-mono font-bold text-xs text-midas-purple">Step {step.step}</span>
+              <h4 className="text-sm font-bold text-midas-ink">{step.title}</h4>
+              <p className="text-xs text-midas-muted leading-relaxed">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    </>
+  );
+}
+</file>
+
+<file path="app/contact/page.tsx">
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Calendar, CheckCircle2, Mail, Phone } from "lucide-react";
+import IconTile from "@/components/ui/IconTile";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section } from "@/components/ui/Section";
+import { BOOK_DEMO_HREF, SITE } from "@/lib/site";
+
+const CHANNELS = [
+  { icon: Mail, title: "Direct Inquiries", detail: SITE.email, href: `mailto:${SITE.email}` },
+  { icon: Phone, title: "Support Telephone", detail: SITE.phone, href: SITE.phoneHref },
+  { icon: Calendar, title: "Strategy Session", detail: "Book 15-Minute Demo", href: BOOK_DEMO_HREF },
+];
+
+export default function ContactPage() {
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    volume: "10,000 - 25,000",
+    message: "",
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    // Simulate brief submission dispatch
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    setLoading(false);
+    setSubmitted(true);
+  };
+
+  return (
+    <>
+      <PageHeader
+        trail={[{ name: "Contact", path: "/contact" }]}
+        eyebrow="Contact MIDAS"
+        title={
+          <>
+            Let&apos;s Modernize Your <br />
+            <span className="brand-wordmark">Outbound Deliverability.</span>
+          </>
+        }
+      >
+        Whether you are scaling agency outreach or migrating existing domains, our deliverability architects
+        are available to evaluate your sending stack.
+      </PageHeader>
+
+      <Section>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Direct Communication Channels */}
+          <div className="lg:col-span-5 space-y-4" data-reveal>
+            <h2 className="text-xl font-bold text-midas-ink">Direct Channels</h2>
+            <div className="space-y-3">
+              {CHANNELS.map((c) => {
+                const isInternal = c.href.startsWith("/");
+                const Wrapper = isInternal ? Link : "a";
+                return (
+                  <Wrapper
+                    key={c.title}
+                    href={c.href}
+                    className="card flex items-center gap-4 hover:border-midas-purple transition-colors"
+                  >
+                    <IconTile icon={c.icon} tone="violet" />
+                    <div>
+                      <b className="block text-sm text-midas-ink">{c.title}</b>
+                      <span className="text-xs text-midas-muted">{c.detail}</span>
+                    </div>
+                  </Wrapper>
+                );
+              })}
+            </div>
+            <p className="text-xs text-midas-muted pt-2">
+              Serving Enterprise Revenue Teams &amp; Growth Agencies Nationwide.
+            </p>
+          </div>
+
+          {/* Contact Inquiry Form */}
+          <div className="lg:col-span-7 card" data-reveal>
+            {submitted ? (
+              <div className="py-12 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-midas-ink">Inquiry Successfully Received</h3>
+                <p className="text-xs text-midas-muted max-w-sm mx-auto leading-relaxed">
+                  Our deliverability architecture team has logged your requirements and will reach out within 24 hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="btn btn--ghost text-xs font-bold"
+                >
+                  Send Another Inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <h3 className="text-lg font-bold text-midas-ink">Send us an Inquiry</h3>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-midas-muted uppercase mb-1">Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Alex Mercer"
+                      className="w-full px-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-midas-muted uppercase mb-1">Work Email *</label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="alex@company.com"
+                      className="w-full px-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-midas-muted uppercase mb-1">Company Name</label>
+                    <input
+                      type="text"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      placeholder="Acme Growth Inc."
+                      className="w-full px-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-midas-muted uppercase mb-1">Monthly Sending Volume</label>
+                    <select
+                      value={formData.volume}
+                      onChange={(e) => setFormData({ ...formData, volume: e.target.value })}
+                      className="w-full px-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                    >
+                      <option>10,000 - 25,000 emails/mo</option>
+                      <option>25,000 - 75,000 emails/mo</option>
+                      <option>75,000 - 250,000+ emails/mo</option>
+                      <option>Setup &amp; Warmup Phase</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-midas-muted uppercase mb-1">Project Scope &amp; Deliverability Goals</label>
+                  <textarea
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Tell us about your current domain setup, mailbox counts, and goals..."
+                    className="w-full p-3.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn btn--primary btn--block text-xs font-bold"
+                >
+                  {loading ? "Submitting Inquiry..." : "Submit Inquiry &rarr;"}
+                </button>
+              </form>
+            )}
+          </div>
+
+        </div>
+      </Section>
+    </>
+  );
+}
+</file>
+
+<file path="app/deliverability/page.tsx">
+import Link from "next/link";
+import { CheckCircle2, Globe, Shield, Sparkles, TrendingUp, Zap } from "lucide-react";
+import type { Metadata } from "next";
+import CtaBand from "@/components/ui/CtaBand";
+import IconTile, { Tone } from "@/components/ui/IconTile";
+import JsonLd from "@/components/ui/JsonLd";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section, SectionHead } from "@/components/ui/Section";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/schema";
+import { BOOK_DEMO_HREF } from "@/lib/site";
+
+const DESCRIPTION =
+  "Explore how MIDAS protects your sender reputation with programmatic mailbox rotation, automated warmup pacing, anti-fingerprinting Spintax, and real-time deliverability circuit breakers.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Deliverability Infrastructure & Sender Protection",
+  description: DESCRIPTION,
+  path: "/deliverability",
+});
+
+const PILLARS = [
+  {
+    icon: Globe,
+    tone: "violet" as Tone,
+    title: "Programmatic Mailbox Distribution",
+    desc: "We split your corporate identity across an isolated network of dedicated sending inboxes. Outbound volume is balanced evenly so no single domain ever triggers email provider alarms.",
+  },
+  {
+    icon: TrendingUp,
+    tone: "gold" as Tone,
+    title: "Automated Warmup Pacing",
+    desc: "New sender addresses begin at 20 emails per day and automatically ramp by +5 each day. This mirrors organic human behavior and guarantees sustained high sender scores.",
+  },
+  {
+    icon: Shield,
+    tone: "brand" as Tone,
+    title: "Autonomous Circuit Breakers",
+    desc: "If any domain experiences a bounce rate exceeding 5% or a complaint rate over 0.3%, MIDAS automatically pauses sending on that domain, protecting your company before blacklisting occurs.",
+  },
+  {
+    icon: Sparkles,
+    tone: "green" as Tone,
+    title: "Anti-Fingerprint Content Synthesis",
+    desc: "Spam filters penalize repetitive template bytes. MIDAS resolves personalization variables first, followed by recursive Spintax so that every message is structurally distinct.",
+  },
+];
+
+const METRICS_TABLE: [string, string][] = [
+  ["Primary Inbox Placement", "99.4% average across all warmed senders"],
+  ["Bounce & Complaint Ceiling", "Automated pause at 5.0% bounce / 0.3% complaint"],
+  ["Batch Sending Bounding", "Strictly capped at ≤ 5 emails per tick with cooldowns"],
+  ["DMARC & BIMI Support", "Strict p=quarantine / p=reject enforcement with brand avatars"],
+  ["Opt-Out Compliance", "RFC-8058 One-Click Unsubscribe headers on every message"],
+];
+
+export default function DeliverabilityPage() {
+  return (
+    <>
+      <JsonLd
+        data={serviceSchema({
+          name: "MIDAS Deliverability Infrastructure",
+          description: DESCRIPTION,
+          path: "/deliverability",
+        })}
+      />
+
+      <PageHeader
+        trail={[{ name: "Deliverability", path: "/deliverability" }]}
+        eyebrow="Deliverability Architecture"
+        title={
+          <>
+            Engineered Inbox Certainty. <br />
+            <span className="brand-wordmark">Zero Domain Burn.</span>
+          </>
+        }
+        actions={
+          <>
+            <Link href={BOOK_DEMO_HREF} className="btn btn--primary">
+              Book a Strategy Demo &rarr;
+            </Link>
+            <Link href="/#roi" className="btn btn--ghost">
+              Calculate Lost Revenue
+            </Link>
+          </>
+        }
+      >
+        Deliverability is not luck—it is mathematics and pacing. MIDAS runs an autonomous protection layer
+        behind every outbound email to guarantee primary inbox delivery.
+      </PageHeader>
+
+      {/* 4 Defense Pillars */}
+      <Section aria-labelledby="pillars-title">
+        <SectionHead
+          id="pillars-title"
+          eyebrow="The Defense Layer"
+          title="Four tiers of deliverability protection"
+        >
+          Built from the ground up to keep your sales outreach out of the spam folder and inside the primary inbox.
+        </SectionHead>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PILLARS.map((p) => (
+            <article key={p.title} className="card space-y-4" data-reveal>
+              <IconTile icon={p.icon} tone={p.tone} />
+              <h3 className="text-xl font-bold text-midas-ink">{p.title}</h3>
+              <p className="text-sm text-midas-muted leading-relaxed">{p.desc}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Technical Specifications */}
+      <Section alt aria-labelledby="spec-title">
+        <SectionHead
+          id="spec-title"
+          eyebrow="At a Glance"
+          title="Deliverability benchmarks &amp; standards"
+          center={false}
+        />
+        <div className="bg-white rounded-2xl border border-midas-border overflow-hidden shadow-card" data-reveal>
+          <table className="min-w-full divide-y divide-midas-line text-sm">
+            <tbody className="divide-y divide-midas-line">
+              {METRICS_TABLE.map(([metric, value]) => (
+                <tr key={metric} className="hover:bg-midas-canvas transition-colors">
+                  <th scope="row" className="py-4 px-6 text-left font-bold text-midas-ink w-1/3">
+                    {metric}
+                  </th>
+                  <td className="py-4 px-6 text-midas-muted font-medium">
+                    {value}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <CtaBand />
+    </>
+  );
+}
+</file>
+
+<file path="app/error.tsx">
+"use client";
+
+import { useEffect } from "react";
+import Link from "next/link";
+
+export default function ErrorBoundary({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    console.error("[MIDAS-WEB-ERROR]", error);
+  }, [error]);
+
+  return (
+    <section className="min-h-[70vh] grid place-items-center pt-24 pb-16">
+      <div className="wrap text-center space-y-4">
+        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+          Unexpected Application Error
+        </span>
+        <h1 className="text-3xl sm:text-4xl font-black text-midas-ink tracking-tight">
+          Something interrupted <span className="text-rose-600">this page.</span>
+        </h1>
+        <p className="text-sm text-midas-muted max-w-md mx-auto leading-relaxed">
+          Our engineering monitors have logged this event. Please retry the request or reach out to our team.
+        </p>
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={reset}
+            className="btn btn--primary text-xs font-bold"
+          >
+            Retry Request
+          </button>
+          <Link href="/contact" className="btn btn--ghost text-xs font-bold">
+            Contact Support
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="app/globals.css">
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   MIDAS Design System (v4 Enterprise)
+   Canvas: White · Pastel Purple Undertones · 24k Molten Gold on Hover
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #faf9fe;
+  --bg-tint: #f5f2ff;
+  --card: #ffffff;
+  --ink: #0b1220;
+  --muted: #5b6577;
+  --line: #ede9fe;
+  --border: #e8e3f8;
+  
+  --brand-blue: #5b9ae5;
+  --brand-deep: #2563eb;
+  --purple: #7c3aed;
+  --purple-soft: #ede9fe;
+  --green: #10b981;
+  --green-ink: #059669;
+  --rose: #ef4444;
+  --rose-ink: #dc2626;
+
+  /* The Midas Touch: 24k Gold */
+  --gold: #f59e0b;
+  --gold-hover: #d97706;
+  --gold-light: #fde047;
+  --gold-glow: rgba(245, 158, 11, 0.35);
+
+  /* Purple-Tinted Elevation */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.03), 0 12px 30px -14px rgba(124, 58, 237, 0.09);
+  --shadow-card-hover: 0 16px 36px -12px rgba(124, 58, 237, 0.16);
+  --shadow-pop: 0 12px 28px -10px rgba(124, 58, 237, 0.18);
+  --shadow-gold-touch: 0 10px 25px -8px rgba(245, 158, 11, 0.35);
+
+  --header-h: calc(76px + env(safe-area-inset-top, 0px));
+  color-scheme: light;
+}
+
+/* Base Document Styles */
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(22px, 3.2vw, 36px);
+  font-weight: 800;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.25);
+  color: #78350f;
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+/* Layout Utilities */
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 24px);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+/* Sections */
+.section {
+  padding: clamp(48px, 7vw, 92px) 0;
+}
+.section--alt {
+  background-color: var(--bg-subtle);
+}
+.section--flush-top {
+  padding-top: 0;
+}
+.section-head {
+  max-width: 640px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+.section-head--center {
+  text-align: center;
+  margin-inline: auto;
+}
+.section-head p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.6vw, 16.5px);
+}
+
+/* ==========================================================================
+   The Midas Touch (Interactive Brand Hover Physics)
+   ========================================================================== */
+
+/* Brand Wordmark Golden Shimmer */
+.brand-wordmark {
+  transition: all 0.35s ease;
+  color: var(--ink);
+}
+.brand-wordmark:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.35));
+}
+
+/* Hero Headline Golden Hover Effect */
+.hero-headline-gold {
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+  cursor: pointer;
+}
+.hero-headline-gold:hover {
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
+}
+
+/* Speech Bubble Hover (Strictly NO Zoom / NO Scaling) */
+.bubble-shape {
+  fill: var(--brand-blue);
+  transition: fill 0.25s ease, filter 0.25s ease;
+}
+.bubble-shape:hover {
+  fill: var(--gold) !important;
+  filter: drop-shadow(0 4px 16px rgba(245, 158, 11, 0.5));
+}
+
+/* Individual RGB Dots (Strictly NO Zoom / NO Scaling) */
+.rgb-dot {
+  transition: fill 0.2s ease, filter 0.2s ease;
+}
+.rgb-dot:hover {
+  fill: var(--gold) !important;
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+
+/* Standardized Icon Tile Primitives */
+.icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.icon-tile--brand {
+  background: #eff6ff;
+  color: var(--brand-deep);
+}
+.icon-tile--violet {
+  background: #f5f2ff;
+  color: var(--purple);
+}
+.icon-tile--green {
+  background: #ecfdf5;
+  color: var(--green-ink);
+}
+.icon-tile--gold {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* Cards & Elevation */
+.card {
+  display: block;
+  background: var(--card);
+  border-radius: 18px;
+  padding: clamp(18px, 2.8vw, 28px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.card:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.feature-card {
+  display: block;
+  background: var(--card);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+.feature-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+.feature-card:hover .icon-tile {
+  background: #fef3c7;
+  color: #d97706;
+  box-shadow: 0 8px 16px -6px rgba(245, 158, 11, 0.35);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn--lg {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 14px;
+}
+.btn--block {
+  width: 100%;
+}
+.btn--primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px 0 rgba(245, 158, 11, 0.35);
+}
+.btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fbbf24 0%, var(--gold-hover) 100%);
+  box-shadow: 0 8px 24px 0 rgba(245, 158, 11, 0.45);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  border-color: var(--purple);
+  background: var(--bg-tint);
+}
+
+/* Vercel-Style 3-Tier Expanding Story Narrative */
+.story-group:hover .story-card:not(:hover) {
+  opacity: 0.4;
+}
+.story-card {
+  transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.story-card:hover {
+  border-color: rgba(245, 158, 11, 0.6) !important;
+  box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.22);
+  transform: translateY(-2px);
+}
+.story-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.story-card:hover .story-drawer {
+  grid-template-rows: 1fr;
+}
+
+/* Interactive Sliders (ROI Calculator) */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--purple) var(--fill, 35%), var(--line) var(--fill, 35%));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--purple);
+  box-shadow: 0 3px 8px rgba(124, 58, 237, 0.35);
+  transition: transform 0.15s ease;
+}
+.range::-webkit-slider-thumb:hover {
+  border-color: var(--gold);
+  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.45);
+  transform: scale(1.1);
+}
+
+/* Viewport Scroll-Reveal Observer */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</file>
+
+<file path="app/layout.tsx">
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import CookieBanner from "@/components/CookieBanner";
+import RevealObserver from "@/components/ui/RevealObserver";
+import JsonLd from "@/components/ui/JsonLd";
+import { organizationSchema, softwareSchema, websiteSchema } from "@/lib/schema";
+import { SITE } from "@/lib/site";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+  variable: "--font-inter",
+  adjustFontFallback: true,
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  variable: "--font-jetbrains",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FFFFFF",
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "MIDAS | Autonomous Email Deliverability & Outbound Infrastructure",
+    template: "%s | MIDAS",
+  },
+  description:
+    "Turn cold outbound into predictable sales pipeline. Programmatic mailbox rotation, anti-fingerprinting Spintax, and 99.4% inbox delivery.",
+  applicationName: SITE.name,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
+  authors: [{ name: SITE.name }],
+  creator: SITE.name,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE.url,
+    siteName: SITE.name,
+    title: "MIDAS — Everything Your Campaign Touches Turns Into Booked Revenue",
+    description:
+      "Eliminate spam placement, prevent domain burn, and scale pipeline with autonomous mailbox rotation and pacing.",
+    images: [
+      {
+        url: "/api/og?title=Autonomous%20Email%20Deliverability%20Infrastructure",
+        width: 1200,
+        height: 630,
+        alt: "MIDAS Autonomous Email Deliverability Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MIDAS — Autonomous Deliverability Infrastructure",
+    description: "99.4% primary inbox placement with programmatic mailbox rotation and warmup.",
+    images: ["/api/og?title=Autonomous%20Email%20Deliverability%20Infrastructure"],
+    creator: "@pyrexxai",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <body>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <JsonLd data={[organizationSchema(), websiteSchema(), softwareSchema()]} />
+        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          <a href="#main" className="skip-link">
+            Skip to main content
+          </a>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+          <RevealObserver />
+          <CookieBanner />
+        </ThemeProvider>
+
+        {/* Zero-Config Town Crier Widget Script (Shadow DOM Isolated) */}
+        <Script
+          src="https://midas-aem.vercel.app/api/public/town-crier/widget.js"
+          strategy="afterInteractive"
+        />
+
+        <Analytics />
+        <SpeedInsights />
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="app/not-found.tsx">
+import Link from "next/link";
+import { BOOK_DEMO_HREF } from "@/lib/site";
+
+export default function NotFound() {
+  return (
+    <section className="min-h-[70vh] grid place-items-center pt-24 pb-16">
+      <div className="wrap text-center space-y-4">
+        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+          404 Page Not Found
+        </span>
+        <h1 className="text-4xl sm:text-5xl font-black text-midas-ink tracking-tight">
+          This page <span className="brand-wordmark">does not exist.</span>
+        </h1>
+        <p className="text-sm text-midas-muted max-w-md mx-auto leading-relaxed">
+          The deliverability route or resource you are looking for has been relocated or expired.
+        </p>
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/" className="btn btn--primary text-xs font-bold">
+            Return to Home &rarr;
+          </Link>
+          <Link href={BOOK_DEMO_HREF} className="btn btn--ghost text-xs font-bold">
+            Book Deliverability Consultation
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="app/page.tsx">
+import type { Metadata } from "next";
+import Hero from "@/components/home/Hero";
+import VercelStoryNarrative from "@/components/home/VercelStoryNarrative";
+import StatsBar from "@/components/home/StatsBar";
+import BentoGrid from "@/components/home/BentoGrid";
+import ROICalculator from "@/components/home/ROICalculator";
+import FAQ from "@/components/home/FAQ";
+import CtaBand from "@/components/ui/CtaBand";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: SITE.url },
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <VercelStoryNarrative />
+      <StatsBar />
+      <BentoGrid />
+      <ROICalculator />
+      <FAQ />
+      <CtaBand />
+    </>
+  );
+}
+</file>
+
+<file path="app/privacy-policy/page.tsx">
+import type { Metadata } from "next";
+import JsonLd from "@/components/ui/JsonLd";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section } from "@/components/ui/Section";
+import { buildMetadata } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
+import { LEGAL_UPDATED, SITE } from "@/lib/site";
+
+const DESCRIPTION =
+  "MIDAS website privacy policy, CAN-SPAM/CASL compliance commitments, and data protection practices.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Privacy Policy",
+  description: DESCRIPTION,
+  path: "/privacy-policy",
+});
+
+const TOC = [
+  "1. WHO WE ARE",
+  "2. INFORMATION WE COLLECT",
+  "3. HOW WE USE YOUR INFORMATION",
+  "4. SENDER IDENTITY & COMPLIANCE",
+  "5. ZERO MODEL TRAINING ON PROSPECT DATA",
+  "6. DATA RETENTION POLICY",
+  "7. COOKIES & TRACKING",
+  "8. YOUR PRIVACY RIGHTS",
+  "9. SECURITY & ENCRYPTION",
+  "10. CONTACT INFORMATION",
+];
+
+export default function PrivacyPolicyPage() {
+  return (
+    <>
+      <JsonLd
+        data={webPageSchema({
+          name: "MIDAS Privacy Policy",
+          description: DESCRIPTION,
+          path: "/privacy-policy",
+          dateModified: LEGAL_UPDATED,
+        })}
+      />
+
+      <PageHeader
+        trail={[{ name: "Privacy Policy", path: "/privacy-policy" }]}
+        eyebrow="Legal &amp; Trust"
+        title="Privacy Policy"
+      >
+        midas.pyrexxai.com · Last Updated: {LEGAL_UPDATED} | Effective: October 15, 2026
+      </PageHeader>
+
+      <Section>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Sticky Table of Contents on Desktop */}
+          <nav className="hidden lg:block lg:col-span-3 sticky top-28 space-y-1 text-xs text-midas-muted" aria-label="Table of Contents">
+            {TOC.map((heading, i) => (
+              <a
+                key={heading}
+                href={`#s${i + 1}`}
+                className="block p-1.5 rounded-lg hover:bg-midas-tint hover:text-midas-ink transition-colors"
+              >
+                {heading}
+              </a>
+            ))}
+          </nav>
+
+          {/* Legal Text Body */}
+          <article className="lg:col-span-9 space-y-8 text-sm text-midas-muted leading-relaxed">
+            <div className="p-5 bg-midas-tint border-l-4 border-midas-purple rounded-r-2xl space-y-1">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-midas-purple">Plain-English Summary</h3>
+              <p className="text-xs text-midas-ink leading-relaxed">
+                MIDAS provisions outbound deliverability and newsletter broadcasting software. We strictly do not sell your
+                contact records, campaign leads, or telemetry data to any third party. Ever.
+              </p>
+            </div>
+
+            <section className="space-y-3">
+              <h2 id="s1" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                1. WHO WE ARE
+              </h2>
+              <p>
+                {SITE.legalName} (&quot;MIDAS&quot;, &quot;we&quot;, &quot;us&quot;) operates the MIDAS Email Management System.
+                Our registered address, data protection contacts, and jurisdiction are governed under the State of Delaware, USA.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s2" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                2. INFORMATION WE COLLECT
+              </h2>
+              <p>We collect information you provide directly, including user names, work emails, corporate domain names, and API keys:</p>
+              <ul className="list-disc pl-5 space-y-1 text-xs">
+                <li>Account registration credentials and profile identifiers;</li>
+                <li>DNS records and domain credentials for sending authorization;</li>
+                <li>Subscriber lists and campaign recipient data provided for delivery;</li>
+                <li>Anonymous delivery telemetry (open tracking, click forwarding, bounce logs).</li>
+              </ul>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s3" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                3. HOW WE USE YOUR INFORMATION
+              </h2>
+              <p>We use collected data solely to execute deliverability operations, pacing sweeps, and authenticated email transmissions:</p>
+              <ul className="list-disc pl-5 space-y-1 text-xs">
+                <li>Authenticating outbound mailboxes across your designated domains;</li>
+                <li>Enforcing automated warmup schedules and deliverability circuit breakers;</li>
+                <li>Managing RFC-8058 one-click opt-out suppression registries.</li>
+              </ul>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s4" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                4. SENDER IDENTITY &amp; COMPLIANCE
+              </h2>
+              <p>
+                All campaigns orchestrated through MIDAS must comply with federal CAN-SPAM and CASL regulations. Senders
+                must provide valid registered physical postal addresses in their workspace settings and respect automated opt-outs.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s5" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                5. ZERO MODEL TRAINING ON PROSPECT DATA
+              </h2>
+              <p>
+                MIDAS strictly enforces private API agreements with all LLM providers. Your prospective lead lists, customer
+                inbox replies, and proprietary templates are never used to train public foundation models.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s6" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                6. DATA RETENTION POLICY
+              </h2>
+              <p>
+                Outbound telemetry logs are retained for 90 days for deliverability health calculation, after which raw message
+                contents are purged from live buffers.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s7" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                7. COOKIES &amp; TRACKING
+              </h2>
+              <p>
+                We use strictly necessary cookies to maintain session states and security authentication. We do not use third-party
+                advertising tracker beacons.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s8" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                8. YOUR PRIVACY RIGHTS
+              </h2>
+              <p>
+                You may request access to, correction of, or permanent deletion of your account records at any time by contacting{" "}
+                <a href={`mailto:${SITE.privacyEmail}`} className="text-midas-purple font-semibold hover:underline">
+                  {SITE.privacyEmail}
+                </a>.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s9" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                9. SECURITY &amp; ENCRYPTION
+              </h2>
+              <p>
+                All data in transit is encrypted using TLS 1.3. Third-party provider API keys are encrypted at rest using AES-256-GCM
+                before database persistence.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s10" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                10. CONTACT INFORMATION
+              </h2>
+              <p>For inquiries regarding data protection policies:</p>
+              <p className="font-mono text-xs">
+                Email: {SITE.privacyEmail} <br />
+                Entity: {SITE.legalName} <br />
+                Jurisdiction: State of Delaware, USA
+              </p>
+            </section>
+          </article>
+
+        </div>
+      </Section>
+    </>
+  );
+}
+</file>
+
+<file path="app/robots.ts">
+import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
+
+/**
+ * Enterprise SEO & AI Crawler Routing Policy:
+ * Permits citation indexers (Perplexity, Claude-SearchBot, OAI-SearchBot)
+ * Disallows bulk LLM model training crawlers from harvesting confidential documentation.
+ */
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      {
+        userAgent: [
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "Claude-SearchBot",
+          "Claude-User",
+          "Claude-Web",
+          "PerplexityBot",
+          "Perplexity-User",
+        ],
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: [
+          "GPTBot",
+          "CCBot",
+          "ClaudeBot",
+          "FacebookBot",
+          "AI2Bot",
+          "Bytespider",
+          "Google-Extended",
+        ],
+        disallow: "/",
+      },
+    ],
+    sitemap: `${SITE.url}/sitemap.xml`,
+    host: SITE.url,
+  };
+}
+</file>
+
+<file path="app/sitemap.ts">
+import type { MetadataRoute } from "next";
+import { CONTENT_UPDATED, LEGAL_UPDATED, SITE } from "@/lib/site";
+
+interface SitemapEntry {
+  path: string;
+  priority: number;
+  freq: MetadataRoute.Sitemap[number]["changeFrequency"];
+  updated?: string;
+}
+
+const PAGES: SitemapEntry[] = [
+  { path: "", priority: 1.0, freq: "weekly" },
+  { path: "/deliverability", priority: 0.9, freq: "monthly" },
+  { path: "/town-crier", priority: 0.9, freq: "monthly" },
+  { path: "/book-demo", priority: 0.95, freq: "monthly" },
+  { path: "/careers", priority: 0.6, freq: "monthly" },
+  { path: "/about", priority: 0.7, freq: "monthly" },
+  { path: "/contact", priority: 0.7, freq: "monthly" },
+  { path: "/privacy-policy", priority: 0.4, freq: "yearly", updated: LEGAL_UPDATED },
+  { path: "/terms-of-service", priority: 0.4, freq: "yearly", updated: LEGAL_UPDATED },
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return PAGES.map((p) => ({
+    url: `${SITE.url}${p.path}`,
+    lastModified: new Date(p.updated ?? CONTENT_UPDATED),
+    changeFrequency: p.freq,
+    priority: p.priority,
+  }));
+}
+</file>
+
+<file path="app/terms-of-service/page.tsx">
+import type { Metadata } from "next";
+import JsonLd from "@/components/ui/JsonLd";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section } from "@/components/ui/Section";
+import { buildMetadata } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
+import { LEGAL_UPDATED, SITE } from "@/lib/site";
+
+const DESCRIPTION =
+  "Terms of service, acceptable use policies, and deliverability service level agreements for MIDAS.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Terms of Service",
+  description: DESCRIPTION,
+  path: "/terms-of-service",
+});
+
+const TOC = [
+  "1. ACCEPTANCE OF TERMS",
+  "2. DESCRIPTION OF SERVICE",
+  "3. ACCEPTABLE USE & ANTI-SPAM",
+  "4. SENDER REPUTATION RESPONSIBILITY",
+  "5. QUOTA BOUNDING & FAIR USE",
+  "6. TERMINATION & SUSPENSION",
+  "7. LIMITATION OF LIABILITY",
+  "8. GOVERNING LAW & ARBITRATION",
+  "9. CONTACT INFORMATION",
+];
+
+export default function TermsOfServicePage() {
+  return (
+    <>
+      <JsonLd
+        data={webPageSchema({
+          name: "MIDAS Terms of Service",
+          description: DESCRIPTION,
+          path: "/terms-of-service",
+          dateModified: LEGAL_UPDATED,
+        })}
+      />
+
+      <PageHeader
+        trail={[{ name: "Terms of Service", path: "/terms-of-service" }]}
+        eyebrow="Legal &amp; Trust"
+        title="Terms of Service"
+      >
+        midas.pyrexxai.com · Last Updated: {LEGAL_UPDATED} | Effective: October 15, 2026
+      </PageHeader>
+
+      <Section>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <nav className="hidden lg:block lg:col-span-3 sticky top-28 space-y-1 text-xs text-midas-muted" aria-label="Table of Contents">
+            {TOC.map((heading, i) => (
+              <a
+                key={heading}
+                href={`#s${i + 1}`}
+                className="block p-1.5 rounded-lg hover:bg-midas-tint hover:text-midas-ink transition-colors"
+              >
+                {heading}
+              </a>
+            ))}
+          </nav>
+
+          <article className="lg:col-span-9 space-y-8 text-sm text-midas-muted leading-relaxed">
+            <div className="p-5 bg-amber-50 border-l-4 border-amber-500 rounded-r-2xl space-y-1">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-900">Legally Binding Agreement</h3>
+              <p className="text-xs text-amber-950 leading-relaxed">
+                By provisioning accounts or connecting sending domains through MIDAS, you agree to these Terms of Service.
+                We enforce strict anti-spam compliance to protect platform-wide deliverability.
+              </p>
+            </div>
+
+            <section className="space-y-3">
+              <h2 id="s1" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                1. ACCEPTANCE OF TERMS
+              </h2>
+              <p>
+                These Terms govern access to the MIDAS platform. If you represent an enterprise or agency, you affirm that you
+                hold legal authority to bind that entity to these commitments.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s2" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                2. DESCRIPTION OF SERVICE
+              </h2>
+              <p>
+                MIDAS provides software infrastructure for cold outreach orchestration, mailbox warmup pacing, BIMI/DMARC management,
+                and Town Crier newsletter broadcasting.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s3" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                3. ACCEPTABLE USE &amp; ANTI-SPAM
+              </h2>
+              <p>
+                Users must comply with all applicable telecommunications laws, including CAN-SPAM, CASL, and GDPR. Users may not:
+              </p>
+              <ul className="list-disc pl-5 space-y-1 text-xs">
+                <li>Send outreach to harvested or non-consensual consumer data without appropriate commercial justification;</li>
+                <li>Bypass automated unsubscribe headers or remove required physical postal address disclosures;</li>
+                <li>Transmit deceptive subject lines or false sender header identity information.</li>
+              </ul>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s4" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                4. SENDER REPUTATION RESPONSIBILITY
+              </h2>
+              <p>
+                Users are solely responsible for verifying the legitimacy of their contact records. If a domain trips the automated
+                circuit breaker (&ge; 5% bounce rate or &ge; 0.3% spam complaint rate), MIDAS reserves the right to suspend dispatch.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s5" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                5. QUOTA BOUNDING &amp; FAIR USE
+              </h2>
+              <p>
+                All campaign and newsletter dispatch sweeps operate under bounded queue limits (≤ 5 sends per tick with cooldowns)
+                to prevent shared infrastructure degradation.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s6" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                6. TERMINATION &amp; SUSPENSION
+              </h2>
+              <p>
+                Accounts violating anti-spam policies or repeatedly triggering ISP blacklist events may be terminated immediately
+                without refund.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s7" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                7. LIMITATION OF LIABILITY
+              </h2>
+              <p>
+                MIDAS PROVIDES SOFTWARE ON AN &quot;AS IS&quot; BASIS. TOTAL LIABILITY FOR ANY CLAIM SHALL NOT EXCEED THE TOTAL FEES
+                PAID BY USER IN THE THREE (3) MONTHS PRECEDING THE CLAIM.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s8" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                8. GOVERNING LAW &amp; ARBITRATION
+              </h2>
+              <p>
+                These Terms are governed by the laws of the State of Delaware, USA. Disputes shall be resolved via binding
+                arbitration administered by the American Arbitration Association.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 id="s9" className="text-lg font-bold text-midas-ink pt-2 scroll-mt-28 border-b border-midas-line pb-2">
+                9. CONTACT INFORMATION
+              </h2>
+              <p className="font-mono text-xs">
+                Legal: legal@pyrexxai.com <br />
+                General: {SITE.email} <br />
+                Entity: {SITE.legalName}
+              </p>
+            </section>
+          </article>
+
+        </div>
+      </Section>
+    </>
+  );
+}
+</file>
+
+<file path="app/town-crier/page.tsx">
+import Link from "next/link";
+import { Code, LayoutTemplate, Mail, Megaphone, Terminal, Zap } from "lucide-react";
+import type { Metadata } from "next";
+import CtaBand from "@/components/ui/CtaBand";
+import IconTile, { Tone } from "@/components/ui/IconTile";
+import JsonLd from "@/components/ui/JsonLd";
+import PageHeader from "@/components/ui/PageHeader";
+import { Section, SectionHead } from "@/components/ui/Section";
+import { EMAIL_DESIGN_TEMPLATES, TOWN_CRIER_SNIPPETS } from "@/lib/content/town-crier";
+import { buildMetadata } from "@/lib/seo";
+import { serviceSchema } from "@/lib/schema";
+
+const DESCRIPTION =
+  "Town Crier is MIDAS's Shadow DOM-isolated, rate-controlled newsletter and Gong broadcasting engine. Built with progressive profiling, 4 email design templates, and a headless CLI.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Town Crier — Headless Newsletter, Gongs API & Audience Broadcasting",
+  description: DESCRIPTION,
+  path: "/town-crier",
+});
+
+const FEATURES = [
+  {
+    icon: Code,
+    tone: "violet" as Tone,
+    title: "Shadow DOM Modals & Progressive Profiling",
+    desc: "Embed an isolated signup overlay with 1 line of HTML. Captures names, emails, frequency cadences, and custom tags with zero host CSS bleed.",
+  },
+  {
+    icon: Mail,
+    tone: "gold" as Tone,
+    title: "In-Place Dedicated Mailboxes (e.g. community@)",
+    desc: "Safeguard your cold outreach domain score by provisioning dedicated newsletter senders (community@domain.com) in-place per Gong channel.",
+  },
+  {
+    icon: Megaphone,
+    tone: "brand" as Tone,
+    title: "Headless Gongs REST API & Bounded Sweeps",
+    desc: "Programmatically create Gong channels with welcome autoresponders and publish issues drained safely at ≤ 5 sends per tick.",
+  },
+  {
+    icon: Terminal,
+    tone: "green" as Tone,
+    title: "Python SDK, Webhooks & Developer CLI",
+    desc: "Automate audience workflows via our Python SDK, verify inbound events with HMAC-SHA256 signatures, and dispatch broadcasts from your terminal.",
+  },
+];
+
+export default function TownCrierPage() {
+  const publicApiKey = process.env.NEXT_PUBLIC_MIDAS_API_KEY || "midas_live_town_crier_showcase";
+
+  return (
+    <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Town Crier Newsletter & Headless Gongs Engine",
+          description: DESCRIPTION,
+          path: "/town-crier",
+        })}
+      />
+
+      <PageHeader
+        trail={[{ name: "Town Crier", path: "/town-crier" }]}
+        eyebrow="Dual-Engine Audience Broadcasting"
+        title={
+          <>
+            Headless Newsletters Without <br />
+            <span className="brand-wordmark">Burning Your Inboxes.</span>
+          </>
+        }
+        actions={
+          <>
+            {/* Native 1-Line Drop-in Button Triggering Gong "midas" */}
+            <button
+              type="button"
+              data-town-crier-modal=""
+              data-key={publicApiKey}
+              data-gong="midas"
+              data-fields="name,email,cadence"
+              data-headline="Subscribe to the MIDAS Dispatch"
+              data-accent="#7C3AED"
+              data-button="Get Instant Access →"
+              className="btn btn--primary"
+            >
+              Subscribe to MIDAS &rarr;
+            </button>
+
+            <a href="#developer-docs" className="btn btn--ghost">
+              Explore Developer Docs
+            </a>
+          </>
+        }
+      >
+        Legacy newsletter tools blast messages in bulk and force you to write bespoke signup state machines.
+        Town Crier provisions Shadow DOM modals with cadence preferences, 4 curated envelope designs,
+        and dual-engine mailbox isolation out of the box.
+      </PageHeader>
+
+      {/* Core Capabilities Grid */}
+      <Section aria-labelledby="features-title">
+        <SectionHead
+          id="features-title"
+          eyebrow="Engineered for Growth Teams & Developers"
+          title="Everything provisioned. Zero custom UI code required."
+        >
+          Click &ldquo;Subscribe to MIDAS&rdquo; above to experience our live, rate-controlled Gong subscription flow.
+        </SectionHead>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {FEATURES.map((f) => (
+            <article key={f.title} className="card space-y-4" data-reveal>
+              <IconTile icon={f.icon} tone={f.tone} />
+              <h3 className="text-xl font-bold text-midas-ink">{f.title}</h3>
+              <p className="text-sm text-midas-muted leading-relaxed">{f.desc}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* 4 Newsletter Email Design Templates */}
+      <Section alt aria-labelledby="templates-title">
+        <SectionHead
+          id="templates-title"
+          eyebrow="4 Built-In Envelope Styles"
+          title="Curated Email Design Envelopes"
+        >
+          Both Gong welcome autoresponders and broadcast issues let you select from 4 curated email envelopes, with the Card Envelope enabled by default.
+        </SectionHead>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {EMAIL_DESIGN_TEMPLATES.map((tpl) => (
+            <div key={tpl.id} className="card space-y-2.5" data-reveal>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-midas-tint text-midas-purple border border-midas-line">
+                  {tpl.id}
+                </span>
+                <LayoutTemplate className="w-4 h-4 text-midas-muted" aria-hidden="true" />
+              </div>
+              <h3 className="text-sm font-bold text-midas-ink">{tpl.name}</h3>
+              <p className="text-xs text-midas-muted leading-relaxed">{tpl.desc}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Developer Specification Showcase */}
+      <Section id="developer-docs" aria-labelledby="docs-title">
+        <SectionHead
+          id="docs-title"
+          eyebrow="Developer Platform Specification"
+          title="Zero-Config SDK, Headless Gongs & Multi-Language Tooling"
+          center={false}
+        />
+
+        <div className="space-y-6" data-reveal>
+          {/* 1. Env Var Auto-Detection & React Component */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 bg-white border border-midas-border rounded-3xl shadow-card space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold text-midas-ink">1. Zero-Config Node.js / Next.js SDK</h3>
+                <span className="text-[10px] font-mono font-bold bg-midas-tint px-2.5 py-1 rounded text-midas-purple border border-midas-line">
+                  @midas-aem/client
+                </span>
+              </div>
+              <p className="text-xs text-midas-muted">
+                Initializes with zero parameters—automatically resolving <code>process.env.MIDAS_API_KEY</code>:
+              </p>
+              <pre className="p-4 bg-zinc-950 text-zinc-200 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed select-all">
+                <code>{TOWN_CRIER_SNIPPETS.envAutoDetection}</code>
+              </pre>
+            </div>
+
+            <div className="p-6 sm:p-8 bg-white border border-midas-border rounded-3xl shadow-card space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold text-midas-ink">2. React Drop-In Component</h3>
+                <span className="text-[10px] font-mono font-bold bg-emerald-50 px-2.5 py-1 rounded text-emerald-800 border border-emerald-200">
+                  @midas-aem/client/react
+                </span>
+              </div>
+              <p className="text-xs text-midas-muted">
+                Pure declarative React component with zero CSS dependencies:
+              </p>
+              <pre className="p-4 bg-zinc-950 text-zinc-200 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed select-all">
+                <code>{TOWN_CRIER_SNIPPETS.reactComponentSnippet}</code>
+              </pre>
+            </div>
+          </div>
+
+          {/* 3. Universal Drop-in HTML Embed */}
+          <div className="p-6 sm:p-8 bg-white border border-midas-border rounded-3xl shadow-card space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-midas-ink">3. Universal Script Tag & 1-Line Embed</h3>
+              <span className="text-[10px] font-mono font-bold bg-amber-50 px-2.5 py-1 rounded text-amber-800 border border-amber-200">
+                Framer · Webflow · WordPress
+              </span>
+            </div>
+            <p className="text-xs text-midas-muted">
+              Add our script tag once to power modal popups with zero host CSS bleed:
+            </p>
+            <pre className="p-4 bg-zinc-950 text-zinc-200 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed select-all">
+              <code>{TOWN_CRIER_SNIPPETS.universalScript}</code>
+            </pre>
+          </div>
+
+          {/* 4 & 5. Python SDK & Headless Gongs REST API */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 bg-white border border-midas-border rounded-3xl shadow-card space-y-3">
+              <h3 className="text-base font-bold text-midas-ink">4. Python SDK (FastAPI / LangGraph)</h3>
+              <p className="text-xs text-midas-muted">
+                Official synchronous and asyncio client built on <code>httpx</code>:
+              </p>
+              <pre className="p-4 bg-zinc-950 text-zinc-200 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed select-all">
+                <code>{TOWN_CRIER_SNIPPETS.pythonSdkSnippet}</code>
+              </pre>
+            </div>
+
+            <div className="p-6 sm:p-8 bg-white border border-midas-border rounded-3xl shadow-card space-y-3">
+              <h3 className="text-base font-bold text-midas-ink">5. Headless Gongs REST API</h3>
+              <p className="text-xs text-midas-muted">
+                Fetch live stats and publish broadcast issues with your chosen <code>templateStyle</code>:
+              </p>
+              <pre className="p-4 bg-zinc-950 text-zinc-200 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed select-all">
+                <code>{TOWN_CRIER_SNIPPETS.headlessGongsApi}</code>
+              </pre>
+            </div>
+          </div>
+
+          {/* 6 & 7. Webhook Verification & Developer CLI */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 bg-white border border-midas-border rounded-3xl shadow-card space-y-3">
+              <h3 className="text-base font-bold text-midas-ink">6. Outbound Webhook Verification (HMAC-SHA256)</h3>
+              <p className="text-xs text-midas-muted">
+                Verify signed payloads via <code>X-Midas-Signature: t=&lt;timestamp&gt;,v1=&lt;signature&gt;</code>:
+              </p>
+              <pre className="p-4 bg-zinc-950 text-zinc-200 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed select-all">
+                <code>{TOWN_CRIER_SNIPPETS.webhookVerification}</code>
+              </pre>
+            </div>
+
+            <div className="p-6 sm:p-8 bg-white border border-midas-border rounded-3xl shadow-card space-y-3">
+              <h3 className="text-base font-bold text-midas-ink">7. Headless Developer CLI</h3>
+              <p className="text-xs text-midas-muted">
+                Check telemetry stats, list Gong channels, or dispatch broadcasts directly from your terminal:
+              </p>
+              <pre className="p-4 bg-zinc-950 text-zinc-200 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed select-all">
+                <code>{TOWN_CRIER_SNIPPETS.developerCli}</code>
+              </pre>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Ready to launch your first Gong channel?"
+        subtitle="Provision a dedicated community@ mailbox in-place and start broadcasting to your audience in under 2 minutes."
+      />
+    </>
+  );
+}
+</file>
+
+<file path="components/booking/CalEmbed.tsx">
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building,
+  Calendar as CalendarIcon,
+  CheckCircle2,
+  Clock,
+  Globe,
+  Loader2,
+  Mail,
+  Phone,
+  ShieldCheck,
+  User,
+} from "lucide-react";
+import { submitBookingAction } from "@/app/actions/booking";
+
+interface Day {
+  dayName: string;
+  dayNumber: number;
+  fullDate: string;
+}
+
+const FALLBACK_SLOTS = ["09:00", "10:30", "11:30", "13:00", "14:30", "15:30", "16:30"];
+
+// Format local YYYY-MM-DD avoiding UTC day-shift
+const formatLocalYMD = (d: Date): string =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+export default function CalEmbed() {
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [dates, setDates] = useState<Day[]>([]);
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState("");
+  const [slots, setSlots] = useState<string[]>([]);
+  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    volume: "25,000 - 75,000",
+    infrastructure: "Google Workspace",
+  });
+
+  // Initialize upcoming 10 business days
+  useEffect(() => {
+    const days: Day[] = [];
+    const today = new Date();
+    for (let offset = 1; days.length < 10; offset++) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + offset);
+      if (d.getDay() !== 0 && d.getDay() !== 6) {
+        days.push({
+          dayName: d.toLocaleDateString("en-US", { weekday: "short" }),
+          dayNumber: d.getDate(),
+          fullDate: formatLocalYMD(d),
+        });
+      }
+    }
+    setDates(days);
+    setSelectedDate(days[0]?.fullDate || "");
+  }, []);
+
+  // Fetch live slots for selected date
+  useEffect(() => {
+    if (!selectedDate) return;
+    const controller = new AbortController();
+    setLoadingSlots(true);
+
+    fetch(`/api/calendar/slots?date=${selectedDate}`, { signal: controller.signal })
+      .then((r) => r.json())
+      .then((data: { slots?: string[] }) => {
+        const list = data.slots ?? [];
+        setSlots(list);
+        setSelectedSlot(list[0] ?? "");
+      })
+      .catch((e) => {
+        if (e.name === "AbortError") return;
+        setSlots(FALLBACK_SLOTS);
+        setSelectedSlot("10:30");
+      })
+      .finally(() => setLoadingSlots(false));
+
+    return () => controller.abort();
+  }, [selectedDate]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+
+    try {
+      const res = await submitBookingAction({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        company: form.company.trim(),
+        phone: form.phone.trim(),
+        volume: form.volume,
+        infrastructure: form.infrastructure,
+        slotTime: `${selectedDate}T${selectedSlot}:00`,
+        timezone: "America/New_York",
+      });
+
+      if (res.success) {
+        setStep(3);
+      } else {
+        setError(res.message || "Unable to confirm booking. Please try again.");
+      }
+    } catch {
+      setError("Network error. Please try again or reach out directly.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleFieldChange = (key: keyof typeof form) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => setForm({ ...form, [key]: e.target.value });
+
+  return (
+    <div className="space-y-6">
+      {/* Stepper Header */}
+      <div className="flex items-center justify-between pb-4 border-b border-midas-line">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-xl bg-midas-tint border border-midas-line text-midas-purple font-mono font-bold text-xs flex items-center justify-center">
+            {step === 3 ? "✓" : `0${step}`}
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-midas-ink">
+              {step === 1 && "Select Time Slot (15 Min)"}
+              {step === 2 && "Outbound Infrastructure Intake"}
+              {step === 3 && "Strategy Session Confirmed"}
+            </h3>
+            <p className="text-[11px] text-midas-muted">
+              {step === 1 && "Live sender reputation review & architecture map"}
+              {step === 2 && "Step 2 of 2: Inbound requirements"}
+              {step === 3 && "Google Meet link dispatched"}
+            </p>
+          </div>
+        </div>
+
+        <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" /> Confidential
+        </span>
+      </div>
+
+      {/* STEP 1: DATE & SLOT SELECTION */}
+      {step === 1 && (
+        <div className="space-y-6">
+          <div>
+            <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-midas-muted mb-2.5">
+              <CalendarIcon className="w-4 h-4 text-midas-purple" aria-hidden="true" />
+              Select Date (Eastern Time)
+            </label>
+            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none" role="group" aria-label="Available consultation dates">
+              {dates.map((d) => (
+                <button
+                  key={d.fullDate}
+                  type="button"
+                  onClick={() => setSelectedDate(d.fullDate)}
+                  className={`flex-none min-w-[64px] h-14 rounded-xl text-center p-2 border transition-all text-xs ${
+                    selectedDate === d.fullDate
+                      ? "bg-purple-600 text-white border-purple-600 font-bold shadow-xs"
+                      : "bg-white border-midas-line text-midas-ink hover:border-midas-purple font-semibold"
+                  }`}
+                  aria-pressed={selectedDate === d.fullDate}
+                >
+                  <small className="block text-[10px] uppercase opacity-75">{d.dayName}</small>
+                  <span className="text-base font-bold leading-none">{d.dayNumber}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-midas-muted mb-2.5">
+              <Clock className="w-4 h-4 text-midas-purple" aria-hidden="true" />
+              Available Consultation Slots
+            </label>
+            
+            {loadingSlots ? (
+              <div className="py-10 grid place-items-center">
+                <Loader2 className="w-6 h-6 text-midas-purple animate-spin" aria-label="Loading available time slots" />
+              </div>
+            ) : slots.length === 0 ? (
+              <p className="text-xs text-midas-muted py-6 text-center">
+                No remaining slots for this date. Please select another business day.
+              </p>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Time slots">
+                {slots.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSelectedSlot(s)}
+                    className={`py-2.5 px-3 rounded-xl border text-xs font-mono font-bold transition-all ${
+                      selectedSlot === s
+                        ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white border-amber-500 shadow-xs"
+                        : "bg-white border-midas-line text-midas-ink hover:border-midas-purple"
+                    }`}
+                    aria-pressed={selectedSlot === s}
+                  >
+                    {s} EST
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            disabled={!selectedSlot}
+            onClick={() => setStep(2)}
+            className="w-full btn btn--primary btn--lg text-xs font-bold"
+          >
+            Continue to Details <ArrowRight className="w-4 h-4 ml-1" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {/* STEP 2: INTAKE QUESTIONNAIRE */}
+      {step === 2 && (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-midas-muted uppercase mb-1">
+                Full Name *
+              </label>
+              <div className="relative">
+                <User className="w-4 h-4 text-zinc-400 absolute left-3 top-3" aria-hidden="true" />
+                <input
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={handleFieldChange("name")}
+                  placeholder="Sarah Jenkins"
+                  className="w-full pl-9 pr-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-midas-muted uppercase mb-1">
+                Work Email *
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-zinc-400 absolute left-3 top-3" aria-hidden="true" />
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={handleFieldChange("email")}
+                  placeholder="sarah@company.com"
+                  className="w-full pl-9 pr-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-midas-muted uppercase mb-1">
+                Company Name *
+              </label>
+              <div className="relative">
+                <Building className="w-4 h-4 text-zinc-400 absolute left-3 top-3" aria-hidden="true" />
+                <input
+                  type="text"
+                  required
+                  value={form.company}
+                  onChange={handleFieldChange("company")}
+                  placeholder="Acme Growth Inc."
+                  className="w-full pl-9 pr-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-midas-muted uppercase mb-1">
+                Telephone (Optional)
+              </label>
+              <div className="relative">
+                <Phone className="w-4 h-4 text-zinc-400 absolute left-3 top-3" aria-hidden="true" />
+                <input
+                  type="tel"
+                  value={form.phone}
+                  onChange={handleFieldChange("phone")}
+                  placeholder="+1 (555) 000-0000"
+                  className="w-full pl-9 pr-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-midas-muted uppercase mb-1">
+                Current Sending Volume
+              </label>
+              <select
+                value={form.volume}
+                onChange={handleFieldChange("volume")}
+                className="w-full px-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+              >
+                <option value="10,000 - 25,000">10,000 - 25,000 emails/mo</option>
+                <option value="25,000 - 75,000">25,000 - 75,000 emails/mo</option>
+                <option value="75,000 - 250,000+">75,000 - 250,000+ emails/mo</option>
+                <option value="Setup Phase">New Setup / Pre-Launch</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-midas-muted uppercase mb-1">
+                Primary Outbound Setup
+              </label>
+              <select
+                value={form.infrastructure}
+                onChange={handleFieldChange("infrastructure")}
+                className="w-full px-3.5 py-2.5 bg-midas-canvas border border-midas-line rounded-xl text-xs focus:outline-none focus:border-midas-purple"
+              >
+                <option value="Google Workspace">Google Workspace</option>
+                <option value="Microsoft 365">Microsoft 365</option>
+                <option value="Mailgun / SendGrid">Mailgun / SendGrid</option>
+                <option value="Custom SMTP / Mixed">Custom SMTP / Mixed</option>
+              </select>
+            </div>
+          </div>
+
+          {error && <p className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold">{error}</p>}
+
+          <div className="flex gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="btn btn--ghost px-4 text-xs font-bold"
+            >
+              <ArrowLeft className="w-4 h-4 mr-1" aria-hidden="true" /> Back
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="flex-1 btn btn--primary text-xs font-bold"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-1 animate-spin" aria-hidden="true" /> Reserving Strategy Call...
+                </>
+              ) : (
+                "Confirm Consultation Booking →"
+              )}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* STEP 3: CONFIRMATION STATE */}
+      {step === 3 && (
+        <div className="py-8 text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+            <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
+          </div>
+          <h3 className="text-xl font-bold text-midas-ink">Strategy Consultation Reserved</h3>
+          <p className="text-xs text-midas-muted max-w-sm mx-auto leading-relaxed">
+            Calendar invitation and Google Meet connection details have been dispatched to <strong>{form.email}</strong>.
+          </p>
+
+          <div className="p-4 bg-midas-canvas border border-midas-line rounded-2xl max-w-md mx-auto text-left text-xs space-y-2">
+            <div className="flex justify-between">
+              <span className="text-midas-muted">Date:</span>
+              <strong className="text-midas-ink">{selectedDate}</strong>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-midas-muted">Time:</span>
+              <strong className="text-midas-ink">{selectedSlot} EST</strong>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-midas-muted">Company:</span>
+              <strong className="text-midas-ink">{form.company}</strong>
+            </div>
+          </div>
+
+          <div className="pt-2">
+            <Link href="/" className="btn btn--ghost text-xs font-bold">
+              Return to Homepage
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="components/CookieBanner.tsx">
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+
+const STORAGE_KEY = "midas-cookie-consent";
+
+export default function CookieBanner() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+    } catch {
+      return;
+    }
+    const timer = setTimeout(() => setShow(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleChoice = (decision: "accepted" | "declined") => {
+    try {
+      localStorage.setItem(STORAGE_KEY, decision);
+    } catch {
+      // Ignore private mode storage restrictions
+    }
+    setShow(false);
+  };
+
+  if (!show) return null;
+
+  return (
+    <aside 
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-4 rounded-2xl bg-white border border-midas-border shadow-2xl transition-all animate-in slide-in-from-bottom-4"
+      aria-label="Cookie consent banner"
+    >
+      <div className="space-y-2 text-xs">
+        <h4 className="font-bold text-midas-ink">Deliverability Data &amp; Privacy</h4>
+        <p className="text-midas-muted leading-relaxed">
+          We use strictly necessary cookies to ensure telemetry accuracy and security. Read our{" "}
+          <Link href="/privacy-policy" className="text-midas-purple font-semibold hover:underline">
+            Privacy Policy
+          </Link>{" "}
+          to review our compliance commitments.
+        </p>
+        <div className="flex justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => handleChoice("declined")}
+            className="px-3 py-1.5 text-midas-muted hover:text-midas-ink font-semibold rounded-lg"
+          >
+            Decline
+          </button>
+          <button
+            type="button"
+            onClick={() => handleChoice("accepted")}
+            className="btn btn--primary px-4 py-1.5 text-xs font-bold"
+          >
+            Accept
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}
+</file>
+
+<file path="components/Footer.tsx">
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { BOOK_DEMO_HREF } from "@/lib/site";
+
+export default function Footer() {
+  return (
+    <footer className="py-14 border-t border-midas-line bg-midas-canvas text-xs text-midas-muted" aria-label="Site Footer">
+      <div className="wrap space-y-10">
+        
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+          
+          {/* Brand Column */}
+          <div className="col-span-2 space-y-3">
+            <Link href="/" className="flex items-center gap-3 select-none">
+              <svg className="w-6 h-6 flex-shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+                <path fill="#F59E0B" d="M28,20 H72 C80.8,20 88,27.2 88,36 V62 C88,70.8 80.8,78 72,78 H38 L22,90 V78 C15.4,78 10,72.6 10,66 V36 C10,27.2 17.2,20 26,20 Z" />
+                <circle cx="36" cy="49" r="6" fill="#EF4444" />
+                <circle cx="50" cy="49" r="6" fill="#10B981" />
+                <circle cx="64" cy="49" r="6" fill="#3B82F6" />
+              </svg>
+              <span className="font-extrabold text-base text-midas-ink tracking-tight">MIDAS</span>
+            </Link>
+            <p className="max-w-xs text-midas-muted leading-relaxed">
+              Autonomous email management system engineering 99.4% primary inbox placement for high-growth B2B teams.
+            </p>
+            <p className="text-[11px] text-zinc-400">
+              &copy; {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
+            </p>
+          </div>
+
+          {/* Solutions Column */}
+          <div className="space-y-2.5">
+            <h4 className="font-bold text-xs uppercase text-midas-ink tracking-wider">Solutions</h4>
+            <ul className="space-y-1.5">
+              <li><Link href="/deliverability" className="hover:text-midas-ink transition-colors">Deliverability Engine</Link></li>
+              <li><Link href="/town-crier" className="hover:text-midas-ink transition-colors">Town Crier Broadcast</Link></li>
+              <li><Link href="/#features" className="hover:text-midas-ink transition-colors">Spintax Generator</Link></li>
+              <li><Link href="/#roi" className="hover:text-midas-ink transition-colors">ROI Calculator</Link></li>
+            </ul>
+          </div>
+
+          {/* Company Column */}
+          <div className="space-y-2.5">
+            <h4 className="font-bold text-xs uppercase text-midas-ink tracking-wider">Company</h4>
+            <ul className="space-y-1.5">
+              <li><Link href="/about" className="hover:text-midas-ink transition-colors">About Us</Link></li>
+              <li><Link href="/careers" className="hover:text-midas-ink transition-colors">Careers</Link></li>
+              <li><Link href="/contact" className="hover:text-midas-ink transition-colors">Contact</Link></li>
+              <li><Link href={BOOK_DEMO_HREF} className="hover:text-midas-ink transition-colors">Book a Demo</Link></li>
+            </ul>
+          </div>
+
+          {/* Legal & Compliance Column */}
+          <div className="space-y-2.5">
+            <h4 className="font-bold text-xs uppercase text-midas-ink tracking-wider">Legal &amp; Trust</h4>
+            <ul className="space-y-1.5">
+              <li><Link href="/privacy-policy" className="hover:text-midas-ink transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms-of-service" className="hover:text-midas-ink transition-colors">Terms of Service</Link></li>
+              <li><span className="text-emerald-700 font-semibold">● 99.4% Network Delivery</span></li>
+              <li><span className="text-zinc-500">RFC 8058 Supported</span></li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </footer>
+  );
+}
+</file>
+
+<file path="components/home/BentoGrid.tsx">
+import Link from "next/link";
+import { Globe, Sparkles, MessageSquare, Megaphone } from "lucide-react";
+import IconTile from "@/components/ui/IconTile";
+
+export default function BentoGrid() {
+  return (
+    <section id="features" className="py-20 bg-white" aria-labelledby="bento-heading">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <span className="eyebrow">Enterprise Capabilities</span>
+          <h2 id="bento-heading" className="text-3xl sm:text-4xl font-extrabold text-midas-ink tracking-tight">
+            Designed for revenue teams who demand inbox certainty.
+          </h2>
+          <p className="text-sm text-midas-muted">
+            Everything your sales and marketing organization needs to run cold campaigns and audience newsletters at scale.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          {/* Card 1: Mailbox Rotation & Warmup */}
+          <article className="feature-card md:col-span-2 space-y-4">
+            <IconTile icon={Globe} tone="violet" />
+            <h3 className="text-xl font-bold text-midas-ink">
+              Automated Sender Rotation &amp; Warmup Curves
+            </h3>
+            <p className="text-sm text-midas-muted leading-relaxed">
+              Never exceed provider thresholds. MIDAS dynamically rotates your outbound volume across multiple authenticated mailboxes. Daily sending volumes incrementally warm up on verified curves, keeping your primary corporate domain protected.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs font-semibold text-midas-ink">
+              <div className="p-3 bg-midas-canvas rounded-xl border border-midas-line">
+                <span className="text-[10px] uppercase text-midas-muted block font-mono">Warmup Pacing</span>
+                +5 Emails Daily Increment
+              </div>
+              <div className="p-3 bg-midas-canvas rounded-xl border border-midas-line">
+                <span className="text-[10px] uppercase text-midas-muted block font-mono">Mailbox Limits</span>
+                Isolated Per Sending Address
+              </div>
+              <div className="p-3 bg-midas-canvas rounded-xl border border-midas-line">
+                <span className="text-[10px] uppercase text-midas-muted block font-mono">Domain Health</span>
+                Automated Pause at &gt;5% Bounce
+              </div>
+            </div>
+          </article>
+
+          {/* Card 2: Anti-Fingerprint Content Engine */}
+          <article className="feature-card space-y-4">
+            <IconTile icon={Sparkles} tone="gold" />
+            <h3 className="text-xl font-bold text-midas-ink">
+              Anti-Fingerprint Content Engine
+            </h3>
+            <p className="text-sm text-midas-muted leading-relaxed">
+              Spam filters easily detect repetitive templates. MIDAS resolves dynamic personalization first, followed by recursive Spintax so that every message is structurally distinct.
+            </p>
+          </article>
+
+          {/* Card 3: Adaptive Intent-Based Follow-Ups */}
+          <article className="feature-card space-y-4">
+            <IconTile icon={MessageSquare} tone="brand" />
+            <h3 className="text-xl font-bold text-midas-ink">
+              Adaptive Intent-Based Follow-Ups
+            </h3>
+            <p className="text-sm text-midas-muted leading-relaxed">
+              When a prospect replies with an out-of-office note, MIDAS pauses outreach until they return. Pricing objections trigger tailored counter-proposals automatically or flag for 1-click team review.
+            </p>
+          </article>
+
+          {/* Card 4: Town Crier Broadcast Suite */}
+          <article className="feature-card md:col-span-2 space-y-4">
+            <IconTile icon={Megaphone} tone="green" />
+            <h3 className="text-xl font-bold text-midas-ink">
+              Town Crier: Safe Audience &amp; Newsletter Broadcasting
+            </h3>
+            <p className="text-sm text-midas-muted leading-relaxed">
+              Broadcast company announcements and customer updates without risking email delivery blacklists. Town Crier delivers messages steadily in controlled batches, ensuring your cold outbound channels remain uncompromised.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-xs">
+              <Link 
+                href="/town-crier" 
+                className="px-3.5 py-1.5 rounded-lg bg-midas-canvas border border-midas-line text-midas-purple font-semibold hover:border-midas-purple transition-colors"
+              >
+                Explore Town Crier Suite &rarr;
+              </Link>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/home/FAQ.tsx">
+import { Plus } from "lucide-react";
+import { FAQS } from "@/lib/content/faq";
+import JsonLd from "@/components/ui/JsonLd";
+import { faqSchema } from "@/lib/schema";
+
+export default function FAQ() {
+  return (
+    <section id="faq" className="py-20 bg-white" aria-labelledby="faq-heading">
+      <JsonLd data={faqSchema(FAQS)} />
+      
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+        <div className="text-center space-y-2">
+          <span className="eyebrow">Clear Answers</span>
+          <h2 id="faq-heading" className="text-3xl sm:text-4xl font-extrabold text-midas-ink tracking-tight">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="divide-y divide-midas-line text-sm" data-reveal>
+          {FAQS.map((item) => (
+            <details key={item.q} className="py-4 group">
+              <summary className="flex items-center justify-between font-bold text-midas-ink cursor-pointer list-none select-none">
+                <span className="text-sm sm:text-base">{item.q}</span>
+                <Plus className="w-4 h-4 text-midas-purple transition-transform duration-200 group-open:rotate-45 flex-shrink-0" aria-hidden="true" />
+              </summary>
+              <p className="text-midas-muted mt-2 text-xs sm:text-sm leading-relaxed pr-6">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/home/Hero.tsx">
+import Link from "next/link";
+import { CheckCircle2, Mail, Shield, Sparkles } from "lucide-react";
+import HeroBrandIcon from "@/components/home/HeroBrandIcon";
+import { BOOK_DEMO_HREF } from "@/lib/site";
+
+export default function Hero() {
+  const publicApiKey = process.env.NEXT_PUBLIC_MIDAS_API_KEY || "midas_live_website_hero";
+
+  return (
+    <section className="hero-glow pt-24 pb-8 sm:pt-32 sm:pb-16 border-b border-midas-line overflow-hidden" aria-labelledby="hero-title">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        
+        {/* Two-Column Responsive Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+          
+          {/* Left Column: Typography, Value Proposition, Actions & Badges */}
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
+            
+            {/* Status Pill */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white border border-midas-border text-midas-purple text-[11px] sm:text-xs font-semibold shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
+              <span>Next-Generation Outbound &amp; Deliverability Architecture</span>
+            </div>
+
+            {/* MIDAS Wordmark & Headline (Both turn Gold on hover) */}
+            <div className="space-y-2 sm:space-y-3">
+              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter brand-wordmark cursor-pointer">
+                MIDAS
+              </h1>
+              <p 
+                id="hero-title"
+                className="hero-headline-gold text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-midas-ink leading-tight"
+              >
+                Everything your campaign touches turns into booked revenue.
+              </p>
+            </div>
+
+            {/* Lead Narrative */}
+            <p className="max-w-xl text-sm sm:text-base text-midas-muted font-normal leading-relaxed">
+              The dual-engine email orchestration platform that turns cold outbound into qualified sales meetings 
+              while safeguarding your audience newsletters. Never land in spam, never burn a domain, and scale pipeline with peace of mind.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row items-center gap-3 pt-1 sm:pt-2">
+              <Link 
+                href={BOOK_DEMO_HREF} 
+                className="w-full sm:w-auto btn btn--primary btn--lg text-center"
+              >
+                Modernize Your Outbound &rarr;
+              </Link>
+              <a 
+                href="#roi" 
+                className="w-full sm:w-auto btn btn--ghost btn--lg text-center"
+              >
+                Calculate Lost Revenue
+              </a>
+            </div>
+
+            {/* Trust & Compliance Row */}
+            <div className="pt-2 sm:pt-4 flex flex-wrap items-center gap-4 sm:gap-6 text-[11px] sm:text-xs font-semibold text-midas-muted">
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" aria-hidden="true" />
+                100% CAN-SPAM &amp; CASL Compliant
+              </span>
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600" aria-hidden="true" />
+                RFC-8058 One-Click Opt-Out Enforced
+              </span>
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-600" aria-hidden="true" />
+                Dual-Engine ESP Isolation
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Lifted Brand Icon + Clean Drop-In Newsletter Trigger */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center my-2 sm:my-0 lg:-translate-y-5">
+            <HeroBrandIcon />
+
+            {/* Clean Low-Code Newsletter Trigger (Dogfooding the Midas Drop-in Engine) */}
+            <div className="w-full max-w-[320px] sm:max-w-[360px] mt-0 sm:-mt-2 p-3 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-midas-border shadow-card text-center space-y-2 sm:space-y-2.5">
+              <p className="text-[11px] sm:text-xs font-bold text-midas-ink tracking-tight">
+                Want to see how MIDAS can touch your pipeline?
+              </p>
+              <button
+                type="button"
+                data-town-crier-modal=""
+                data-key={publicApiKey}
+                data-gong="midas"
+                data-fields="name,email,cadence"
+                data-headline="See How MIDAS Touches Your Pipeline"
+                data-accent="#F59E0B"
+                data-button="Join the Newsletter →"
+                className="btn btn--primary btn--block text-xs font-bold py-2 sm:py-2.5 h-auto sm:h-11"
+              >
+                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Join the Newsletter</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Narrative Accordion Offset */}
+        <div className="pt-8 sm:pt-16">
+          {/* VercelStoryNarrative mounts below */}
+        </div>
+
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/home/HeroBrandIcon.tsx">
+export default function HeroBrandIcon() {
+  return (
+    <div className="w-full max-w-[360px] sm:max-w-[420px] aspect-square flex items-center justify-center relative select-none">
+      {/* Soft Ambient Radial Backing Glow */}
+      <div 
+        className="absolute inset-0 bg-gradient-to-tr from-purple-200/30 to-amber-200/20 rounded-full blur-3xl -z-10 pointer-events-none" 
+        aria-hidden="true" 
+      />
+
+      <svg 
+        className="w-full h-full cursor-pointer filter drop-shadow-sm transition-all" 
+        viewBox="0 0 100 100"
+        role="img"
+        aria-label="MIDAS Interactive Deliverability Shield Brandmark"
+      >
+        {/* Speech Bubble Body: Blue default, turns Gold on hover (No scaling) */}
+        <path 
+          className="bubble-shape" 
+          d="M28,20 H72 C80.8,20 88,27.2 88,36 V62 C88,70.8 80.8,78 72,78 H38 L22,90 V78 C15.4,78 10,72.6 10,66 V36 C10,27.2 17.2,20 26,20 Z" 
+        />
+        
+        {/* Individual RGB Status Nodes: Each turns Gold independently on hover (No scaling) */}
+        <circle 
+          className="rgb-dot" 
+          cx="36" 
+          cy="49" 
+          r="6" 
+          fill="#EF4444"
+          aria-label="Circuit Breaker and Quarantine Protection Node"
+        >
+          <title>Red: Circuit Breaker and Quarantine Protection</title>
+        </circle>
+        
+        <circle 
+          className="rgb-dot" 
+          cx="50" 
+          cy="49" 
+          r="6" 
+          fill="#10B981"
+          aria-label="Mailbox Warmup and Inbox Placement Node"
+        >
+          <title>Green: Mailbox Warmup and Inbox Placement</title>
+        </circle>
+        
+        <circle 
+          className="rgb-dot" 
+          cx="64" 
+          cy="49" 
+          r="6" 
+          fill="#3B82F6"
+          aria-label="Conversational Intent and Auto-Response Node"
+        >
+          <title>Blue: Conversational Intent and Auto-Response</title>
+        </circle>
+      </svg>
+    </div>
+  );
+}
+</file>
+
+<file path="components/home/ROICalculator.tsx">
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { BOOK_DEMO_HREF } from "@/lib/site";
+import { formatCurrency, formatNumber } from "@/lib/utils";
+
+export default function ROICalculator() {
+  const [volume, setVolume] = useState(25000);
+  const [spamRate, setSpamRate] = useState(35);
+  const [dealValue, setDealValue] = useState(4500);
+
+  // Deliverability Math Formula:
+  // Rescued Emails per month = Volume * (SpamRate / 100)
+  // Conservative conversion: 0.4% response-to-meeting rate, 12% meeting-to-close rate
+  const rescuedPerMonth = Math.round(volume * (spamRate / 100));
+  const extraDealsAnnual = rescuedPerMonth * 0.004 * 0.12 * 12;
+  const annualRecovered = Math.round(extraDealsAnnual * dealValue);
+
+  return (
+    <section id="roi" className="py-20 bg-midas-canvas border-y border-midas-line" aria-labelledby="roi-heading">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-midas-border shadow-card space-y-8" data-reveal>
+          
+          <div className="space-y-1">
+            <span className="eyebrow">Lost Revenue Calculator</span>
+            <h2 id="roi-heading" className="text-2xl sm:text-3xl font-extrabold text-midas-ink tracking-tight">
+              How much pipeline is sitting in your spam folder?
+            </h2>
+            <p className="text-xs sm:text-sm text-midas-muted">
+              Calculate the actual contract value saved by fixing domain reputation and delivery placement.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-2">
+            
+            {/* Sliders Input Column */}
+            <div className="space-y-6 text-xs">
+              <div className="space-y-2">
+                <div className="flex justify-between font-bold">
+                  <label htmlFor="volume-slider" className="text-midas-muted">Monthly Cold Outreach Volume:</label>
+                  <output htmlFor="volume-slider" className="text-midas-purple font-mono text-sm">
+                    {formatNumber(volume)} emails
+                  </output>
+                </div>
+                <input 
+                  id="volume-slider" 
+                  type="range" 
+                  min={5000} 
+                  max={150000} 
+                  step={5000} 
+                  value={volume} 
+                  onChange={(e) => setVolume(Number(e.target.value))}
+                  style={{ "--fill": `${((volume - 5000) / (150000 - 5000)) * 100}%` } as React.CSSProperties}
+                  className="range"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex justify-between font-bold">
+                  <label htmlFor="spam-slider" className="text-midas-muted">Estimated Spam/Missed Placement Rate:</label>
+                  <output htmlFor="spam-slider" className="text-rose-600 font-mono text-sm">
+                    {spamRate}%
+                  </output>
+                </div>
+                <input 
+                  id="spam-slider" 
+                  type="range" 
+                  min={5} 
+                  max={65} 
+                  step={1} 
+                  value={spamRate} 
+                  onChange={(e) => setSpamRate(Number(e.target.value))}
+                  style={{ "--fill": `${((spamRate - 5) / (65 - 5)) * 100}%` } as React.CSSProperties}
+                  className="range"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex justify-between font-bold">
+                  <label htmlFor="deal-slider" className="text-midas-muted">Average Deal / Contract Lifetime Value:</label>
+                  <output htmlFor="deal-slider" className="text-emerald-600 font-mono text-sm">
+                    {formatCurrency(dealValue)}
+                  </output>
+                </div>
+                <input 
+                  id="deal-slider" 
+                  type="range" 
+                  min={1000} 
+                  max={25000} 
+                  step={500} 
+                  value={dealValue} 
+                  onChange={(e) => setDealValue(Number(e.target.value))}
+                  style={{ "--fill": `${((dealValue - 1000) / (25000 - 1000)) * 100}%` } as React.CSSProperties}
+                  className="range"
+                />
+              </div>
+            </div>
+
+            {/* Calculated Output Card */}
+            <div className="p-8 rounded-2xl bg-midas-tint border border-midas-border text-center space-y-4 shadow-sm" aria-live="polite">
+              <span className="text-[11px] uppercase tracking-wider font-bold text-midas-purple">
+                Estimated Pipeline Recovered with MIDAS
+              </span>
+              <div className="text-4xl sm:text-5xl font-black text-amber-600 tracking-tight font-mono">
+                {formatCurrency(annualRecovered)}
+              </div>
+              <p className="text-xs text-midas-muted max-w-xs mx-auto leading-relaxed">
+                Based on rescuing <strong className="text-midas-ink">{formatNumber(rescuedPerMonth)}</strong> emails every month from spam filters and converting them at standard B2B response benchmarks.
+              </p>
+              <Link 
+                href={BOOK_DEMO_HREF} 
+                className="btn btn--primary btn--block text-xs font-bold text-center"
+              >
+                Claim Your Free Deliverability Audit &rarr;
+              </Link>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/home/StatsBar.tsx">
+const STATS = [
+  { value: "99.4%", label: "Primary Inbox Placement", color: "text-midas-ink" },
+  { value: "3.8x", label: "Average Reply Multiplier", color: "text-purple-600" },
+  { value: "< 0.3%", label: "Average Complaint Rate", color: "text-amber-600" },
+  { value: "14 Days", label: "From Setup to Live Pipeline", color: "text-emerald-600" },
+];
+
+export default function StatsBar() {
+  return (
+    <section className="py-10 bg-midas-canvas border-y border-midas-line" aria-label="Key Performance Indicators">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {STATS.map((s) => (
+            <div key={s.label} className="space-y-1">
+              <span className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${s.color}`}>
+                {s.value}
+              </span>
+              <p className="text-xs font-semibold text-midas-muted">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/home/VercelStoryNarrative.tsx">
+import { ArrowDownRight } from "lucide-react";
+
+export default function VercelStoryNarrative() {
+  return (
+    <section id="overview" className="py-14 bg-white" aria-labelledby="narrative-heading">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 id="narrative-heading" className="sr-only">How MIDAS Protects Your Outreach</h2>
+        
+        <div className="story-group space-y-3.5 text-left">
+          
+          {/* Tier 01: The Problem */}
+          <article className="story-card p-5 bg-white border border-midas-border rounded-2xl shadow-card cursor-pointer">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3.5">
+                <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  01
+                </span>
+                <span className="text-sm sm:text-base font-bold text-midas-ink">
+                  Every email you send currently risks burning your sales pipeline.
+                </span>
+              </div>
+              <span className="text-xs font-semibold text-midas-purple flex items-center gap-1">
+                Unfold <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </div>
+            
+            <div className="story-drawer">
+              <div className="overflow-hidden pt-3 border-t border-midas-line mt-3 text-xs sm:text-sm text-midas-muted leading-relaxed space-y-2">
+                <p>
+                  When your sales team blasts identical copy from single mailboxes, Google and Microsoft filters silently route your messages into Spam. Prospects never see your offer, and your corporate domain reputation is permanently degraded.
+                </p>
+                <div className="flex flex-wrap gap-4 text-xs font-semibold text-rose-600 pt-1">
+                  <span>✗ 64% of cold outreach lands in spam unread</span>
+                  <span>✗ Irreversible corporate domain blacklist damage</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* Tier 02: The Solution */}
+          <article className="story-card p-5 bg-white border border-midas-border rounded-2xl shadow-card cursor-pointer">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3.5">
+                <span className="w-6 h-6 rounded-lg bg-purple-50 text-midas-purple font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  02
+                </span>
+                <span className="text-sm sm:text-base font-bold text-midas-ink">
+                  MIDAS shields your reputation with intelligent mailbox distribution.
+                </span>
+              </div>
+              <span className="text-xs font-semibold text-midas-purple flex items-center gap-1">
+                Unfold <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </div>
+            
+            <div className="story-drawer">
+              <div className="overflow-hidden pt-3 border-t border-midas-line mt-3 text-xs sm:text-sm text-midas-muted leading-relaxed space-y-2">
+                <p>
+                  We decouple your company&apos;s identity across a network of automatically warmed sender inboxes. Outbound volume is balanced evenly, each message is rendered with unique conversational permutations, and sending velocity adapts in real time.
+                </p>
+                <div className="flex flex-wrap gap-4 text-xs font-semibold text-midas-purple pt-1">
+                  <span>✓ Multi-sender rotational balancing</span>
+                  <span>✓ Anti-fingerprinting Spintax variation engine</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* Tier 03: The Outcome */}
+          <article className="story-card p-5 bg-white border border-midas-border rounded-2xl shadow-card cursor-pointer">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3.5">
+                <span className="w-6 h-6 rounded-lg bg-amber-50 text-amber-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  03
+                </span>
+                <span className="text-sm sm:text-base font-bold text-midas-ink">
+                  Everything your campaign touches turns into booked revenue.
+                </span>
+              </div>
+              <span className="text-xs font-semibold text-midas-purple flex items-center gap-1">
+                Unfold <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </div>
+            
+            <div className="story-drawer">
+              <div className="overflow-hidden pt-3 border-t border-midas-line mt-3 text-xs sm:text-sm text-midas-muted leading-relaxed space-y-2">
+                <p>
+                  Inbound replies are automatically classified. Out-of-office responses freeze sequences until the prospect returns; pricing questions trigger personalized follow-ups; high-intent leads are guided straight to your calendar.
+                </p>
+                <div className="flex flex-wrap gap-4 text-xs font-semibold text-emerald-600 pt-1">
+                  <span>✦ 99.4% Primary Inbox Placement</span>
+                  <span>✦ 3.8x Higher Meeting Conversions</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/Navbar.tsx">
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { BOOK_DEMO_HREF } from "@/lib/site";
+
+const NAV_LINKS = [
+  { label: "Overview", href: "/#overview" },
+  { label: "Deliverability", href: "/deliverability" },
+  { label: "Town Crier", href: "/town-crier" },
+  { label: "ROI Calculator", href: "/#roi" },
+  { label: "Careers", href: "/careers" },
+  { label: "FAQ", href: "/#faq" },
+];
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close mobile drawer on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  // Lock body scroll while mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  return (
+    <header className="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-6xl z-50">
+      <nav 
+        aria-label="Main Navigation"
+        className="bg-white/85 backdrop-blur-xl border border-midas-border rounded-full px-5 h-16 flex items-center justify-between shadow-nav transition-all"
+      >
+        {/* Navbar Logo: Already Golden (Except RGB Dots) - NO Golden on Hover Effect */}
+        <Link href="/" className="flex items-center gap-3 select-none" aria-label="MIDAS Home">
+          <svg className="w-8 h-8 flex-shrink-0" viewBox="0 0 100 100" role="img" aria-hidden="true">
+            <path 
+              fill="#F59E0B" 
+              d="M28,20 H72 C80.8,20 88,27.2 88,36 V62 C88,70.8 80.8,78 72,78 H38 L22,90 V78 C15.4,78 10,72.6 10,66 V36 C10,27.2 17.2,20 26,20 Z" 
+            />
+            <circle cx="36" cy="49" r="6" fill="#EF4444" />
+            <circle cx="50" cy="49" r="6" fill="#10B981" />
+            <circle cx="64" cy="49" r="6" fill="#3B82F6" />
+          </svg>
+          <span className="font-black text-lg tracking-tight brand-wordmark">MIDAS</span>
+        </Link>
+
+        {/* Desktop Navigation Links */}
+        <div className="hidden md:flex items-center gap-7 text-xs font-semibold text-midas-muted">
+          {NAV_LINKS.map((link) => (
+            <Link 
+              key={link.href} 
+              href={link.href}
+              className="hover:text-midas-purple transition-colors py-1"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-3">
+          <Link 
+            href={BOOK_DEMO_HREF} 
+            className="btn btn--primary text-xs font-bold shadow-sm"
+          >
+            Book Demo &rarr;
+          </Link>
+
+          {/* Mobile Menu Toggle Button */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2 text-midas-ink rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+          >
+            {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Modal Sheet */}
+      {isOpen && (
+        <div className="fixed top-20 left-3 right-3 bg-white border border-midas-border rounded-3xl p-6 shadow-2xl md:hidden z-50 animate-in fade-in zoom-in-95 duration-150">
+          <div className="flex flex-col space-y-4">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="text-sm font-bold text-midas-ink hover:text-midas-purple py-1 border-b border-midas-line"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href={BOOK_DEMO_HREF}
+              onClick={() => setIsOpen(false)}
+              className="btn btn--primary btn--block text-center mt-2"
+            >
+              Book Discovery Demo &rarr;
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+</file>
+
+<file path="components/ThemeProvider.tsx">
+"use client";
+
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+import type { ComponentProps } from "react";
+
+export function ThemeProvider({ children, ...props }: ComponentProps<typeof NextThemesProvider>) {
+  return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
+}
+</file>
+
+<file path="components/ThemeToggle.tsx">
+"use client";
+
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
+
+export default function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+
+  return (
+    <button
+      type="button"
+      className="w-9 h-9 rounded-full border border-midas-border flex items-center justify-center hover:bg-midas-tint transition-colors text-midas-muted"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label="Toggle visual theme"
+    >
+      <Sun className="w-4 h-4 hidden dark:block" aria-hidden="true" />
+      <Moon className="w-4 h-4 block dark:hidden" aria-hidden="true" />
+    </button>
+  );
+}
+</file>
+
+<file path="components/ui/Breadcrumbs.tsx">
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import JsonLd from "@/components/ui/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+export default function Breadcrumbs({ trail }: { trail: Crumb[] }) {
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema(trail)} />
+      <nav className="mb-4" aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-midas-muted">
+          <li>
+            <Link href="/" className="hover:text-midas-ink transition-colors">
+              Home
+            </Link>
+          </li>
+          {trail.map((c, i) => (
+            <li key={c.path} className="flex items-center gap-1.5">
+              <ChevronRight className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
+              {i === trail.length - 1 ? (
+                <span className="font-semibold text-midas-ink" aria-current="page">
+                  {c.name}
+                </span>
+              ) : (
+                <Link href={c.path} className="hover:text-midas-ink transition-colors">
+                  {c.name}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </>
+  );
+}
+</file>
+
+<file path="components/ui/CtaBand.tsx">
+import Link from "next/link";
+import { BOOK_DEMO_HREF } from "@/lib/site";
+
+export default function CtaBand({
+  title = "Ready to turn cold outbound into predictable pipeline?",
+  subtitle = "Schedule a 15-minute deliverability consultation. We will analyze your sender reputation and show you how MIDAS automates your revenue.",
+  buttonLabel = "Request Platform Access →",
+}: {
+  title?: string;
+  subtitle?: string;
+  buttonLabel?: string;
+}) {
+  return (
+    <section className="section section--flush-top" aria-labelledby="cta-band-title">
+      <div className="wrap">
+        <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-r from-midas-tint via-white to-midas-canvas border border-midas-border text-center space-y-6 shadow-card" data-reveal>
+          <h2 id="cta-band-title" className="text-3xl sm:text-4xl font-extrabold text-midas-ink tracking-tight max-w-xl mx-auto">
+            {title}
+          </h2>
+          <p className="text-sm text-midas-muted max-w-lg mx-auto leading-relaxed">
+            {subtitle}
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <Link href={BOOK_DEMO_HREF} className="w-full sm:w-auto btn btn--primary btn--lg">
+              {buttonLabel}
+            </Link>
+            <Link href="/deliverability" className="w-full sm:w-auto btn btn--ghost btn--lg">
+              Explore Architecture
+            </Link>
+          </div>
+          <p className="text-[11px] text-midas-muted">
+            No long-term contracts. 100% compliant with Google Workspace and Microsoft 365 policies.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="components/ui/IconTile.tsx">
+import type { LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type Tone = "brand" | "violet" | "green" | "gold";
+
+export default function IconTile({
+  icon: Icon,
+  tone = "violet",
+  className,
+}: {
+  icon: LucideIcon;
+  tone?: Tone;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "icon-tile",
+        tone === "brand" && "icon-tile--brand",
+        tone === "violet" && "icon-tile--violet",
+        tone === "green" && "icon-tile--green",
+        tone === "gold" && "icon-tile--gold",
+        className
+      )}
+      aria-hidden="true"
+    >
+      <Icon className="w-5 h-5" strokeWidth={1.75} />
+    </div>
+  );
+}
+</file>
+
+<file path="components/ui/JsonLd.tsx">
+/**
+ * Injects escaped JSON-LD structured data into the document head/body.
+ * Replaces '<' with unicode escape sequences to prevent script injection breakout.
+ */
+export default function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+</file>
+
+<file path="components/ui/PageHeader.tsx">
+import type { ReactNode } from "react";
+import Breadcrumbs, { Crumb } from "@/components/ui/Breadcrumbs";
+
+export interface PageHeaderProps {
+  trail: Crumb[];
+  eyebrow?: string;
+  title: ReactNode;
+  children?: ReactNode;
+  actions?: ReactNode;
+}
+
+export default function PageHeader({ trail, eyebrow, title, children, actions }: PageHeaderProps) {
+  return (
+    <header className="pt-32 pb-14 border-b border-midas-line bg-gradient-to-b from-midas-tint/40 via-white to-white">
+      <div className="wrap">
+        <Breadcrumbs trail={trail} />
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        <h1 className="text-3xl sm:text-5xl font-black text-midas-ink tracking-tight leading-tight max-w-3xl">
+          {title}
+        </h1>
+        {children && <p className="mt-4 text-base sm:text-lg text-midas-muted max-w-2xl leading-relaxed">{children}</p>}
+        {actions && <div className="mt-6 flex flex-wrap items-center gap-3.5">{actions}</div>}
+      </div>
+    </header>
+  );
+}
+</file>
+
+<file path="components/ui/RevealObserver.tsx">
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+/**
+ * Universal, lightweight scroll-reveal observer.
+ * Automatically animates [data-reveal] elements as they cross into the viewport.
+ */
+export default function RevealObserver() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
+    if (!elements.length) return;
+
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      elements.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px" }
+    );
+
+    elements.forEach((el) => io.observe(el));
+
+    return () => {
+      io.disconnect();
+    };
+  }, [pathname]);
+
+  return null;
+}
+</file>
+
+<file path="components/ui/Section.tsx">
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+export function Section({
+  id,
+  alt,
+  flushTop,
+  children,
+  className,
+  narrow,
+  "aria-labelledby": labelledBy,
+}: {
+  id?: string;
+  alt?: boolean;
+  flushTop?: boolean;
+  narrow?: boolean;
+  children: ReactNode;
+  className?: string;
+  "aria-labelledby"?: string;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cn("section", alt && "section--alt", flushTop && "section--flush-top", className)}
+    >
+      <div className="wrap" style={narrow ? { maxWidth: 840 } : undefined}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function SectionHead({
+  id,
+  eyebrow,
+  title,
+  children,
+  center = true,
+  reveal = true,
+}: {
+  id?: string;
+  eyebrow?: string;
+  title: ReactNode;
+  children?: ReactNode;
+  center?: boolean;
+  reveal?: boolean;
+}) {
+  return (
+    <div className={cn("section-head", center && "section-head--center")} data-reveal={reveal ? "" : undefined}>
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      <h2 id={id} className="text-2xl sm:text-4xl font-extrabold text-midas-ink tracking-tight">
+        {title}
+      </h2>
+      {children && <p className="mt-3 text-sm sm:text-base text-midas-muted leading-relaxed">{children}</p>}
+    </div>
+  );
+}
+</file>
+
+<file path="lib/content/careers.ts">
+export const CAREER_TEAMS = [
+  {
+    title: "Distributed Systems Engineering",
+    desc: "Building bounded queue sweeps, distributed mutual exclusion locks, and multi-ESP routing layers.",
+  },
+  {
+    title: "Deliverability & Reputation Operations",
+    desc: "Monitoring DNSBL blacklists, RBL telemetry, BIMI/DMARC alignment, and mailbox warmup curves.",
+  },
+  {
+    title: "Conversational NLP & Sales Intelligence",
+    desc: "Engineering state-graph intent classification, objection resolution copilot, and anti-fingerprinting Spintax engines.",
+  },
+];
+
+export const CAREER_PRINCIPLES = [
+  {
+    title: "Deliverability First",
+    desc: "Every architectural decision prioritizes primary inbox placement and sender reputation over vanity send volumes.",
+  },
+  {
+    title: "Systemic Rigor",
+    desc: "We enforce mathematical quotas, atomic database claims, and distributed locks—never guesswork.",
+  },
+  {
+    title: "Extreme Speed",
+    desc: "We maintain fast feedback loops, lightweight codebases, and sub-second queue processing benchmarks.",
+  },
+  {
+    title: "Customer Pipeline",
+    desc: "We measure our engineering success solely by the meetings, pipeline, and revenue our users generate.",
+  },
+];
+
+export const HIRING_STEPS = [
+  { step: "01", title: "Intro Conversation", desc: "A 20-minute discussion regarding our vision, codebase, and your background." },
+  { step: "02", title: "Architecture Deep-Dive", desc: "Reviewing real-world deliverability challenges, distributed queueing, and concurrency." },
+  { step: "03", title: "Working Session", desc: "Hands-on engineering pairing directly within our modular TypeScript stack." },
+  { step: "04", title: "Offer & Onboarding", desc: "Competitive equity, clear milestones, and immediate deployment access." },
+];
+</file>
+
+<file path="lib/content/faq.ts">
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const FAQS: FaqItem[] = [
+  {
+    q: "How does MIDAS achieve 99.4% inbox placement?",
+    a: "We systematically eliminate the signals that trigger ESP spam filters. By decoupling your setup across dedicated, warmed sender mailboxes, enforcing paced batch dispatches (≤5 sends per tick with cooldowns), and generating structurally distinct Spintax permutations, your emails land naturally in primary inboxes.",
+  },
+  {
+    q: "Will our primary corporate domain be at risk?",
+    a: "No. MIDAS isolates outreach and audience broadcasts across dedicated, authenticated subdomains. Your primary corporate workspace domain is never utilized for cold outbound campaigns, keeping your everyday operations completely safe.",
+  },
+  {
+    q: "What is Town Crier?",
+    a: "Town Crier is our rate-controlled newsletter and broadcast engine. It allows you to collect subscribers through a universal script or client SDK and send updates in steady, bounded sweeps without competing with or harming your sales outreach mailboxes.",
+  },
+  {
+    q: "How is MIDAS different from legacy sales tools like Instantly or Smartlead?",
+    a: "Most tools are simple schedulers that blast templates until your domain reputation burns out. MIDAS operates an autonomous deliverability circuit breaker that pauses domains if bounce rates rise, generates real-time objection handling drafts, and includes built-in RFC 8058 one-click unsubscribe compliance.",
+  },
+  {
+    q: "How does the autonomous state-graph sequence agent work?",
+    a: "When a prospect replies, MIDAS classifies the intent using conversational AI. If it detects an out-of-office message, it automatically freezes future steps until the prospect returns. If it detects a pricing objection, it stages a tailored response addressing their specific concern.",
+  },
+  {
+    q: "How fast can we go live?",
+    a: "You can authenticate existing domains and configure sender mailboxes in under 15 minutes. Once DNS authentication (SPF, DKIM, DMARC) is verified, automated warmup pacing and campaign dispatch begin immediately.",
+  },
+];
+</file>
+
+<file path="lib/content/town-crier.ts">
+export const TOWN_CRIER_SNIPPETS = {
+  envAutoDetection: `# .env.local (Environment Variables)
+MIDAS_API_KEY=midas_live_a1b2c3d4e5f6...
+MIDAS_BASE_URL=https://midas-aem.vercel.app
+
+// In your Next.js App / Server Action
+import { MidasClient } from '@midas-aem/client';
+
+// Zero arguments needed — automatically reads process.env.MIDAS_API_KEY
+const midas = new MidasClient();
+
+await midas.subscribe({
+  email: 'subscriber@domain.com',
+  name: 'Alex Mercer',
+  gongId: 'midas',
+  cadence: 'weekly',
+  metadata: { role: 'Founder', isAgency: true }
+});`,
+
+  universalScript: `<!-- 1. Add Universal Script Once -->
+<script src="https://midas-aem.vercel.app/api/public/town-crier/widget.js" async></script>
+
+<!-- 2. Minimal 1-Line Trigger Button -->
+<button
+  data-town-crier-modal
+  data-key="midas_live_YOUR_KEY"
+  data-gong="midas"
+  data-fields="name,email,cadence"
+  data-headline="Join 15,000+ Founders"
+  data-accent="#F59E0B"
+  data-button="Get Instant Access">
+  Subscribe to Newsletter
+</button>`,
+
+  reactComponentSnippet: `'use client';
+import { MidasModal } from '@midas-aem/client/react';
+
+export function NewsletterButton() {
+  return (
+    <MidasModal
+      gongId="midas"
+      headline="Join the MIDAS Dispatch"
+      accent="#F59E0B"
+      developerToggle
+      className="btn btn--primary"
+    >
+      Subscribe to Weekly Alpha
+    </MidasModal>
+  );
+}`,
+
+  pythonSdkSnippet: `# Python SDK (pip install midas-aem)
+from midas_aem import MidasClient, AsyncMidasClient
+
+client = MidasClient(api_key="midas_live_YOUR_KEY")
+client.subscribe(
+    email="lead@acme.com", 
+    name="Alex Mercer", 
+    gong_id="midas",
+    cadence="weekly"
+)
+
+# Async FastAPI / LangGraph Agent Integration
+async with AsyncMidasClient(api_key="midas_live_YOUR_KEY") as async_client:
+    await async_client.dispatch_campaign("campaign_cuid_123")`,
+
+  campaignRestApi: `# 1. List All Active Campaigns
+curl -H "Authorization: Bearer midas_live_YOUR_KEY" https://midas-aem.vercel.app/api/campaigns
+
+# 2. Trigger Bounded Send Sweep (≤5 emails)
+curl -X POST -H "Authorization: Bearer midas_live_YOUR_KEY" \\
+  https://midas-aem.vercel.app/api/campaigns/<campaignId>/dispatch-now
+
+# 3. Add Verified Leads to Sequence
+curl -X POST https://midas-aem.vercel.app/api/campaigns/<campaignId>/leads \\
+  -H "Authorization: Bearer midas_live_YOUR_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"leadIds": ["lead_123", "lead_456"]}'`,
+
+  headlessGongsApi: `# 1. Fetch Real-Time Stats
+curl -H "Authorization: Bearer midas_live_YOUR_KEY" \\
+  https://midas-aem.vercel.app/api/public/town-crier/stats
+
+# 2. Publish Broadcast Issue to Gong Subscribers
+curl -X POST https://midas-aem.vercel.app/api/public/town-crier/gongs/<gongId>/broadcast \\
+  -H "Authorization: Bearer midas_live_YOUR_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"subject": "Issue #42", "body": "Weekly updates...", "templateStyle": "editorial"}'`,
+
+  webhookVerification: `// verifyMidasSignature.ts (Node.js / Next.js)
+import crypto from 'crypto';
+
+export function verifyMidasWebhook(rawBody: string, signatureHeader: string, secret: string): boolean {
+  const parts = Object.fromEntries(signatureHeader.split(',').map(p => p.split('=')));
+  if (Math.abs(Date.now() / 1000 - Number(parts.t)) > 300) return false;
+  const expected = crypto.createHmac('sha256', secret).update(\`\${parts.t}.\${rawBody}\`).digest('hex');
+  return crypto.timingSafeEqual(Buffer.from(parts.v1, 'hex'), Buffer.from(expected, 'hex'));
+}`,
+
+  developerCli: `# Headless Developer CLI (npx @midas-aem/client init)
+node cli/midas.js login --key midas_live_YOUR_KEY
+node cli/midas.js stats
+node cli/midas.js gongs list
+node cli/midas.js broadcast --gong midas --subject "Issue #42" --body "Hello world..."`,
+};
+
+export const EMAIL_DESIGN_TEMPLATES = [
+  {
+    id: "card",
+    name: "Card Envelope (Default)",
+    desc: "Centered 580px rounded card with brand logo badge and subtle elevation drop shadow.",
+  },
+  {
+    id: "editorial",
+    name: "Editorial Publication",
+    desc: "Long-form Substack & Beehiiv publication styling with high-contrast serif reading typography.",
+  },
+  {
+    id: "minimal",
+    name: "Minimal Accent",
+    desc: "Clean top brand accent line with modern generous whitespace.",
+  },
+  {
+    id: "plain",
+    name: "Plain Conversational",
+    desc: "Zero-border conversational HTML engineered for maximum primary inbox placement.",
+  },
+];
+</file>
+
+<file path="lib/schema.ts">
+import { SITE, absoluteUrl } from "@/lib/site";
+
+export const organizationSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: absoluteUrl("/favicon.svg"),
+  founder: { "@type": "Person", name: SITE.founder },
+  sameAs: SITE.social.map((s) => s.href),
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: SITE.email,
+    telephone: SITE.phone,
+    contactType: "sales",
+    availableLanguage: "English",
+  },
+});
+
+export const websiteSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  publisher: { "@id": `${SITE.url}/#organization` },
+  inLanguage: "en-US",
+});
+
+export const softwareSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "MIDAS Autonomous Email Management System",
+  operatingSystem: "Cloud / Web",
+  applicationCategory: "BusinessApplication",
+  offers: { "@type": "Offer", price: "0.00", priceCurrency: "USD" },
+});
+
+export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [{ name: "Home", path: "/" }, ...items].map((item, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: item.name,
+    item: absoluteUrl(item.path),
+  })),
+});
+
+export const faqSchema = (faqs: { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
+
+export const serviceSchema = (s: { name: string; description: string; path: string }) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: s.name,
+  description: s.description,
+  url: absoluteUrl(s.path),
+  provider: { "@id": `${SITE.url}/#organization` },
+  areaServed: "Worldwide",
+});
+
+export const webPageSchema = (p: { name: string; description: string; path: string; dateModified: string }) => ({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: p.name,
+  description: p.description,
+  url: absoluteUrl(p.path),
+  dateModified: p.dateModified,
+  isPartOf: { "@id": `${SITE.url}/#website` },
+});
+</file>
+
+<file path="lib/seo.ts">
+import type { Metadata } from "next";
+import { SITE, absoluteUrl } from "@/lib/site";
+
+export interface PageMeta {
+  title: string;
+  description: string;
+  path: string;
+  ogTitle?: string;
+  noIndex?: boolean;
+}
+
+/**
+ * Generates uniform OpenGraph, Twitter, and canonical metadata for pages.
+ */
+export function buildMetadata({ title, description, path, ogTitle, noIndex }: PageMeta): Metadata {
+  const url = absoluteUrl(path);
+  const cardTitle = ogTitle ?? title;
+  const ogImageUrl = `/api/og?title=${encodeURIComponent(cardTitle)}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url,
+      siteName: SITE.name,
+      title: `${cardTitle} | ${SITE.name}`,
+      description,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${cardTitle} | ${SITE.name}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${cardTitle} | ${SITE.name}`,
+      description,
+      images: [ogImageUrl],
+      creator: "@pyrexxai",
+    },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+</file>
+
+<file path="lib/site.ts">
+/**
+ * Single source of truth for MIDAS site-wide metadata, endpoints, and branding constants.
+ */
+export const SITE = {
+  name: "MIDAS",
+  legalName: "Pyrexx Technologies Inc.",
+  tagline: "Autonomous Outbound & Deliverability Infrastructure",
+  url: "https://midas.pyrexxai.com",
+  email: "hello@pyrexxai.com",
+  privacyEmail: "privacy@pyrexxai.com",
+  securityEmail: "security@pyrexxai.com",
+  careersEmail: "careers@pyrexxai.com",
+  phone: "+1 (302) 337-6310",
+  phoneHref: "tel:+13023376310",
+  founder: "Clifford Bulya",
+  founderTitle: "Founder & Lead Architect",
+  social: [
+    { label: "GitHub", href: "https://github.com/PyrexxAI" },
+    { label: "LinkedIn", href: "https://linkedin.com/company/pyrexxai" },
+    { label: "X (Twitter)", href: "https://x.com/pyrexxai" },
+  ],
+} as const;
+
+export const BOOK_DEMO_HREF = "/book-demo";
+
+/** ISO date representing content and legal freshness */
+export const CONTENT_UPDATED = "2026-11-09";
+export const LEGAL_UPDATED = "2026-10-15";
+
+export function absoluteUrl(path = "/"): string {
+  return path === "/" ? SITE.url : `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
+}
+</file>
+
+<file path="lib/utils.ts">
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+/**
+ * Standard Tailwind merge helper combining clsx and twMerge.
+ */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+/**
+ * Format currency amounts in compact or full USD style.
+ */
+export function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+/**
+ * Format integers with standard comma separators.
+ */
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat("en-US").format(value);
+}
+</file>
+
+<file path="next.config.js">
+/** @type {import('next').NextConfig} */
+
+const isDev = process.env.NODE_ENV !== "production";
+
+// Content Security Policy (CSP): Whitelists MIDAS platform backend for Shadow DOM widget.js and API ingestion
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ""}https://va.vercel-scripts.com https://midas-aem.vercel.app`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://midas-aem.vercel.app",
+  "manifest-src 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const nextConfig = {
+  reactStrictMode: true,
+  trailingSlash: false,
+  poweredByHeader: false,
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [],
+  },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
+  },
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Content-Security-Policy", value: csp },
+        ],
+      },
+      {
+        source: "/:file(favicon.ico|favicon.svg|apple-touch-icon.png|site.webmanifest)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        source: "/llms.txt",
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=86400" },
+        ],
+      },
+    ];
+  },
+};
+
+module.exports = nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "midas-web",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@midas-aem/client": "^1.1.2",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.350.0",
+    "next": "14.2.35",
+    "next-themes": "^0.4.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.6.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.35",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.4.5"
+  }
+}
+</file>
+
+<file path="postcss.config.js">
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+</file>
+
+<file path="public/.well-known/security.txt">
+Contact: mailto:security@pyrexxai.com
+Expires: 2027-10-20T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://midas.pyrexxai.com/.well-known/security.txt
+Policy: https://midas.pyrexxai.com/privacy-policy
+Acknowledgments: https://midas.pyrexxai.com/about
+</file>
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Speech Bubble Body: 24k Molten Gold -->
+  <path fill="#F59E0B" d="M28,20 H72 C80.8,20 88,27.2 88,36 V62 C88,70.8 80.8,78 72,78 H38 L22,90 V78 C15.4,78 10,72.6 10,66 V36 C10,27.2 17.2,20 26,20 Z" />
+  <!-- Three Precision RGB Status Dots -->
+  <circle cx="36" cy="49" r="6" fill="#EF4444" />
+  <circle cx="50" cy="49" r="6" fill="#10B981" />
+  <circle cx="64" cy="49" r="6" fill="#3B82F6" />
+</svg>
+</file>
+
+<file path="public/llms.txt">
+# MIDAS — Autonomous Outbound & Deliverability Infrastructure
+
+> MIDAS is an autonomous B2B email deliverability engine designed to eliminate spam placement, prevent domain burn, and maximize sales pipeline conversion through multi-sender rotation and paced dispatching.
+
+## Organization
+- Company: Pyrexx Technologies Inc.
+- Product: MIDAS Email Management System
+- Contact: hello@pyrexxai.com
+- Security: security@pyrexxai.com
+- Canonical URL: https://midas.pyrexxai.com
+
+## Core Capabilities & Architecture
+
+### 1. Programmatic Mailbox Rotation & Warmup
+- Separates root DNS authority from programmatic sender inboxes.
+- Isolates volume across multiple subdomains and warms each address incrementally (+5 emails/day).
+- Protects primary corporate domains from provider blacklisting.
+
+### 2. Deliverability Protection & Circuit Breakers
+- Real-time automated pause if bounce rates exceed 5.0% or spam complaints exceed 0.3%.
+- Enforces strict batch dispatch limits (5 sends per tick with a 20-second inter-tick cooldown per mailbox).
+- RFC 8058 one-click unsubscribe headers and CAN-SPAM postal compliance footers.
+
+### 3. Anti-Fingerprinting Content Engine
+- Resolves mustache personalization variables before calculating nested Spintax permutations.
+- Prevents structural template detection by email service provider (ESP) heuristic filters.
+
+### 4. Town Crier Audience Broadcasting
+- Embedded newsletter and broadcast suite operating under the same bounded rate limiter.
+- Ingests subscribers via drop-in widget.js or client-side TypeScript SDK.
+
+## Key Sitemap References
+- [Home Overview](https://midas.pyrexxai.com/)
+- [Deliverability Architecture](https://midas.pyrexxai.com/deliverability)
+- [Town Crier Broadcasting](https://midas.pyrexxai.com/town-crier)
+- [Careers](https://midas.pyrexxai.com/careers)
+- [Book Strategy Consultation](https://midas.pyrexxai.com/book-demo)
+- [About Us](https://midas.pyrexxai.com/about)
+- [Direct Contact](https://midas.pyrexxai.com/contact)
+- [Privacy Policy](https://midas.pyrexxai.com/privacy-policy)
+- [Terms of Service](https://midas.pyrexxai.com/terms-of-service)
+</file>
+
+<file path="public/site.webmanifest">
+{
+  "name": "MIDAS — Autonomous Email Deliverability Infrastructure",
+  "short_name": "MIDAS",
+  "description": "Turn cold outbound into predictable pipeline with autonomous mailbox rotation and deliverability protection.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "en-US",
+  "id": "/",
+  "categories": [
+    "business",
+    "productivity"
+  ]
+}
+</file>
+
+<file path="tailwind.config.ts">
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: ["selector", '[data-theme="dark"]'],
+  content: [
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["var(--font-jetbrains)", "JetBrains Mono", "monospace"],
+      },
+      colors: {
+        midas: {
+          bg: "#FFFFFF",
+          canvas: "#FAF9FE",
+          card: "#FFFFFF",
+          tint: "#F5F2FF",
+          border: "#E8E3F8",
+          line: "#EDE9FE",
+          ink: "#0B1220",
+          muted: "#5B6577",
+          brandBlue: "#5B9AE5",
+          deepBlue: "#2563EB",
+          purple: "#7C3AED",
+          gold: "#F59E0B",
+          goldHover: "#D97706",
+          goldLight: "#FDE047",
+          goldGlow: "rgba(245, 158, 11, 0.45)",
+        },
+      },
+      boxShadow: {
+        card: "0 1px 3px rgba(15, 23, 42, 0.03), 0 12px 30px -14px rgba(124, 58, 237, 0.09)",
+        "card-hover": "0 16px 36px -12px rgba(124, 58, 237, 0.16)",
+        "gold-touch": "0 10px 25px -8px rgba(245, 158, 11, 0.35)",
+        "gold-glow": "0 0 25px -3px rgba(245, 158, 11, 0.45)",
+        nav: "0 10px 30px -12px rgba(124, 58, 237, 0.12)",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
+</file>
+
+</files>
